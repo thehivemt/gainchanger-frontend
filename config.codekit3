@@ -9,6 +9,14 @@
   ],
   "creatorBuild" : "34365",
   "files" : {
+    "\/.gitignore" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/.gitignore",
+      "oF" : 0
+    },
     "\/build" : {
       "ft" : 65536,
       "oA" : 1,
@@ -28,6 +36,25 @@
       "oF" : 0,
       "oO" : 1,
       "oS" : 1
+    },
+    "\/README.md" : {
+      "cB" : 0,
+      "cS" : 0,
+      "eF" : 1,
+      "eL" : 1,
+      "ema" : 1,
+      "eSQ" : 1,
+      "ft" : 4096,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/README.html",
+      "oF" : 0,
+      "oFM" : 0,
+      "oS" : 0,
+      "pHT" : 0,
+      "pME" : 1,
+      "rFN" : 0,
+      "uCM" : 0
     },
     "\/source\/img\/0000_gainchanger.jpg" : {
       "ft" : 16384,
@@ -172,6 +199,21 @@
       "pg" : 0,
       "sct" : 0
     },
+    "\/source\/scss\/_filters.scss" : {
+      "aP" : 0,
+      "bl" : 0,
+      "co" : 0,
+      "dP" : 10,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/scss\/_filters.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0,
+      "sct" : 0
+    },
     "\/source\/scss\/_panels.scss" : {
       "aP" : 0,
       "bl" : 0,
@@ -256,6 +298,14 @@
       "oA" : 0,
       "oAP" : "\/build\/index.html",
       "oF" : 3
+    },
+    "\/source\/templates\/link-marketplace.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/link-marketplace.html",
+      "oF" : 2
     },
     "\/source\/templates\/lost-password.kit" : {
       "cB" : 0,
@@ -402,7 +452,7 @@
   },
   "projectAttributes" : {
     "creationDate" : 679914700.24935699,
-    "displayValue" : "gainchanger",
+    "displayValue" : "gainchanger-frontend",
     "displayValueWasSetByUser" : 0,
     "iconImageName" : "brackets_brown",
     "iconImageWasSetByUser" : 0
