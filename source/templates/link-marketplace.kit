@@ -22,36 +22,42 @@
 		</div>
 	</div>
 	<div class="filter-row">
-		<div class="filter-item">
+		<div class="filter-item filter-range">
 			<div class="dropdown">
 				<button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown">
 				Filter <span class="mx-2">0 - ∞</span>
 				</button>
 				<div class="dropdown-menu p-3">
-					<div class="filter-range">
+					<div class="filter-range-fields">
 						<div>
-						  <label class="form-label">From</label>
-						  <input type="text" class="form-control">
+							<label class="form-label">From</label>
+							<input type="text" class="form-control">
 						</div>
 						<div>
-						  <label class="form-label">From</label>
-						  <input type="text" class="form-control">
+							<label class="form-label">From</label>
+							<input type="text" class="form-control">
 						</div>
 					</div>
-					<button class="btn btn-primary">Set Range</button>
+					<div class="d-grid">
+						<button class="btn btn-primary mt-2">Set Range</button>
+					</div>
 				</div>
 			</div>
 		</div>
-		<div class="filter-item">
+		<div class="filter-item filter-tags">
 			<div class="dropdown">
-				<button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown">
+				<button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
 				Filter <span class="mx-2">0 - ∞</span>
 				</button>
-				<ul class="dropdown-menu">
-					<li><a class="dropdown-item" href="#">Action</a></li>
-					<li><a class="dropdown-item" href="#">Another action</a></li>
-					<li><a class="dropdown-item" href="#">Something else here</a></li>
-				</ul>
+				<div class="dropdown-menu p-3">
+					<div class="filter-tags-buttons">
+						<button type="button" class="btn btn-sm" data-bs-toggle="button">Crypto</button>
+						<button type="button" class="btn btn-sm" data-bs-toggle="button">Casino</button>
+						<button type="button" class="btn btn-sm" data-bs-toggle="button">Adult</button>
+						<button type="button" class="btn btn-sm" data-bs-toggle="button">CBD</button>
+						<button type="button" class="btn btn-sm" data-bs-toggle="button">Pay Day</button>
+					</div>
+				</div>
 			</div>
 		</div>
 		<div class="filter-item">

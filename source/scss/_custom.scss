@@ -5,6 +5,9 @@ body {
 
 .btn-primary {
 	color: $white;
+	&:hover{
+		color: $white;
+	}
 }
 
 .btn-white{

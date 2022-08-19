@@ -1,27 +1,63 @@
-.filter{
-	&-row{
+.filter {
+	&-row {
 		padding: $spacer;
 		background: $gray-200;
 		display: flex;
 
-		&:first-child{
+		&:first-child {
 			border-radius: 10px 10px 0 0;
 		}
 
-		&:last-child{
+		&:last-child {
 			border-radius: 0 0 10px 10px;
 		}
 
-		& + div{
-			margin-top:2px;
+		& + div {
+			margin-top: 2px;
 		}
 	}
-	&-item{
-		& + &{
-			margin-left:$spacer;
+	&-item {
+		& + & {
+			margin-left: $spacer;
 		}
 	}
-	&-range{
-		display:flex;
+	&-range {
+		.dropdown-menu{
+			width:200px;
+		}
+		&-fields {
+			display: flex;
+			> div:first-child .form-control {
+				border-radius: 5px 0 0 5px;
+			}
+			> div:last-child .form-control {
+				border-radius: 0 5px 5px 0;
+			}
+			label {
+				font-size: 0.7rem;
+				color: $gray-600;
+				margin: 0;
+			}
+		}
+	}
+	&-tags {
+		.dropdown-menu{
+			width:250px;
+		}
+		&-buttons{
+			display: grid;
+			grid-gap:0.5rem;
+			grid-template-columns: 1fr 1fr 1fr;
+		}
+		.btn{
+			@include button-variant(#fff, $gray-500, $body-color, #fff, $gray-500, $body-color);
+			&.active{
+				background: $primary;
+				color: #FFF;
+			}
+			&:focus{
+				box-shadow: none;
+			}
+		}
 	}
 }
