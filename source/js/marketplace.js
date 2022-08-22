@@ -1,10 +1,10 @@
-/* global jQuery, filters*/
+/* global jQuery, $, filters*/
 
 const FilterTypes = {
 	range: ({ id, title, range }) => `
-		<div class="filter-item filter-range">
+		<div class="filter-item filter-range" id="filter_${id}" data-id="${id}">
 			<div class="dropdown">
-				<button id="filter${id}" class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown">
+				<button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown">
 				${title} <span class="mx-2">0 - ∞</span>
 				</button>
 				<div class="dropdown-menu p-3">
@@ -26,33 +26,43 @@ const FilterTypes = {
 			<div class="btn-close"></div>
 		</div>
 		`,
-	tags: ({ id, title, items }) => `
-		<div class="filter-item filter-tags">
+	tags: ({ id, title, items, cols }) => {
+		const buttons = items.map((item)=>`<button type="button" class="btn btn-sm" data-bs-toggle="button" data-id="${item.id}">${item.title}</button>`).join('');
+		const grid = cols ? `grid-${cols}` : 'grid-3';
+		return `
+		<div class="filter-item filter-tags" id="filter_${id}" data-id="${id}">
 			<div class="dropdown">
-				<button id="filter${id}" class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
-				${title} <span class="badge">4</span>
+				<button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+				${title} <span class="badge"></span>
 				</button>
 				<div class="dropdown-menu p-3 filter-tags-dropdown">
-					<div class="filter-tags-buttons grid-3">
-						<button type="button" class="btn btn-sm" data-bs-toggle="button">Crypto</button>
-						<button type="button" class="btn btn-sm" data-bs-toggle="button">Casino</button>
-						<button type="button" class="btn btn-sm" data-bs-toggle="button">Adult</button>
-						<button type="button" class="btn btn-sm" data-bs-toggle="button">CBD</button>
-						<button type="button" class="btn btn-sm" data-bs-toggle="button">Pay Day</button>
+					<div class="filter-tags-buttons ${grid}">
+						${buttons}
 					</div>
 				</div>
 			</div>
 			<div class="btn-close"></div>
 		</div>
-		`,
+		`;
+	},
 };
 
-function addFilter(item) {}
+function addFilter(id) {
+	$(FilterTypes[filters[id].type](filters[id])).insertBefore(
+		"#addFilterButton"
+	);
+}
+function removeFilter(id) {
+	$(`#filter_${id}`).remove();
+	$(`#addFilterButtonActions [data-id="${id}"]`)
+		.prop("disabled", false)
+		.removeClass("active");
+}
 
 jQuery(document).ready(function ($) {
 	Object.keys(filters).forEach((key) => {
 		const item = filters[key];
-		$("#addFilterButtons").append(
+		$("#addFilterButtonActions").append(
 			`<button type="button" class="btn btn-sm" data-bs-toggle="button" data-id="${key}">${item.title}</button>`
 		);
 	});
@@ -64,14 +74,25 @@ jQuery(document).ready(function ($) {
 	$("body")
 		.on("click", ".filter-item .btn-close", function (event) {
 			event.preventDefault();
-			$(this).closest(".filter-item").remove();
+			const id = $(this).closest(".filter-item").data("id");
+			removeFilter(id);
 		})
-		.on("click", "#addFilterButtons .btn", function (event) {
+		.on("click", "#addFilterButtonActions .btn", function (event) {
 			event.preventDefault();
 			const id = $(this).data("id");
 			if (filters[id]) {
 				filters[id].id = id;
-				console.log(FilterTypes[filters[id].type](filters[id]));
+				if ($(this).is(".active")) {
+					$(this).prop("disabled", true);
+					addFilter(id);
+				}
 			}
+		}).on('click', '.filter-tags-buttons button', function(event) {
+			event.preventDefault();
+			const p = $(this).closest('.filter-tags-buttons');
+			const b = $('.btn > .badge', $(this).closest('.filter-item'));
+			const num = p.find('button.active').length;
+			if (num) {b.show()}else{b.hide()}
+			b.text(num);
 		});
 });

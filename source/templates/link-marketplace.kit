@@ -314,7 +314,7 @@
 					<div class="filter-range-fields">
 						<div>
 							<label class="form-label">From</label>
-							<input type="text" class="form-control" value="0">
+							<input type="text" class="form-control">
 						</div>
 						<div>
 							<label class="form-label">To</label>
@@ -329,47 +329,7 @@
 		</div>
 	</div>
 	<div class="filter-row">
-		<div class="filter-item filter-range">
-			<div class="dropdown">
-				<button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown">
-				Global Traffic <span class="mx-2">0 - ∞</span>
-				</button>
-				<div class="dropdown-menu p-3">
-					<div class="filter-range-fields">
-						<div>
-							<label class="form-label">From</label>
-							<input type="number" class="form-control" min="1" max="5">
-						</div>
-						<div>
-							<label class="form-label">To</label>
-							<input type="number" class="form-control" min="1" max="5">
-						</div>
-					</div>
-					<div class="d-grid">
-						<button class="btn btn-primary mt-2">Set Range</button>
-					</div>
-				</div>
-			</div>
-			<div class="btn-close"></div>
-		</div>
-		<div class="filter-item filter-tags">
-			<div class="dropdown">
-				<button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
-				Market Niche <span class="badge">4</span>
-				</button>
-				<div class="dropdown-menu p-3 filter-tags-dropdown">
-					<div class="filter-tags-buttons grid-3">
-						<button type="button" class="btn btn-sm" data-bs-toggle="button">Crypto</button>
-						<button type="button" class="btn btn-sm" data-bs-toggle="button">Casino</button>
-						<button type="button" class="btn btn-sm" data-bs-toggle="button">Adult</button>
-						<button type="button" class="btn btn-sm" data-bs-toggle="button">CBD</button>
-						<button type="button" class="btn btn-sm" data-bs-toggle="button">Pay Day</button>
-					</div>
-				</div>
-			</div>
-			<div class="btn-close"></div>
-		</div>
-		<div class="filter-item">
+		<div class="filter-item" id="addFilterButton">
 			<button class="btn btn-dark d-flex" data-bs-toggle="dropdown" data-bs-auto-close="outside">
 			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#FFF" class="bi bi-plus-lg fs-4 me-2" viewBox="0 0 16 16">
 				<path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z"/>
@@ -377,7 +337,7 @@
 			Add filter
 			</button>
 			<div class="dropdown-menu p-3 filter-tags-dropdown">
-				<div class="filter-tags-buttons grid-2" id="addFilterButtons">
+				<div class="filter-tags-buttons grid-2" id="addFilterButtonActions">
 				<!-- Auto Populates -->
 				</div>
 			</div>
@@ -416,6 +376,37 @@ const filters = {
 			from: { min: "0", max: "1000" },
 			to: { min: "0", max: "1000" },
 		}
+	},
+	"indexed_pages": {
+		type: "range",
+		title: "Indexed Pages",
+		range: {
+			from: { min: "0", max: "1000" },
+			to: { min: "0", max: "1000" },
+		}
+	},
+	"filter_range": {
+		type: "range",
+		title: "Filter Range",
+		range: {
+			from: { min: "0", max: "1000" },
+			to: { min: "0", max: "1000" },
+		}
+	},
+	"filter_tags": {
+		type: "tags",
+		title: "Filter Tags",
+		cols: 3,
+		items: [
+			{ id: "tag_1", title: "Tag 1" },
+			{ id: "tag_2", title: "Tag 2" },
+			{ id: "tag_3", title: "Tag 3" },
+			{ id: "tag_4", title: "Tag 4" },
+			{ id: "tag_5", title: "Tag 5" },
+			{ id: "tag_6", title: "Tag 6" },
+			{ id: "tag_7", title: "Tag 7" },
+			{ id: "tag_8", title: "Tag 8" },
+		],
 	},
 };
 </script>
