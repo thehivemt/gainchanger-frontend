@@ -17,21 +17,35 @@
 		}
 	}
 	&-item {
+		position: relative;
+
 		& + & {
 			margin-left: $spacer;
 		}
+
+		.select2-container {
+			min-width: 120px;
+			max-width: 200px;
+		}
+
+		&-domain {
+			flex: 1;
+		}
 	}
 	&-range {
-		.dropdown-menu{
-			width:200px;
+		.dropdown-menu {
+			width: 200px;
 		}
 		&-fields {
 			display: flex;
-			> div:first-child .form-control {
-				border-radius: 5px 0 0 5px;
-			}
-			> div:last-child .form-control {
-				border-radius: 0 5px 5px 0;
+			> div {
+				flex: 1;
+				&:first-child .form-control {
+					border-radius: 5px 0 0 5px;
+				}
+				&:last-child .form-control {
+					border-radius: 0 5px 5px 0;
+				}
 			}
 			label {
 				font-size: 0.7rem;
@@ -41,29 +55,66 @@
 		}
 	}
 	&-tags {
-		.dropdown-menu{
-			width:250px;
+		&-dropdown {
+			min-width: 250px;
+			padding: $spacer * 3;
 		}
-		&-buttons{
+
+		&-buttons {
 			display: grid;
-			grid-gap:0.5rem;
-			grid-template-columns: 1fr 1fr 1fr;
-		}
-		.btn{
-			@include button-variant(#fff, $gray-500, $body-color, #fff, $gray-500, $body-color);
-			&.active{
-				background: $primary;
-				color: #FFF;
+			grid-gap: 0.5rem;
+
+			&.grid-2 {
+				grid-template-columns: 1fr 1fr;
 			}
-			&:focus{
-				box-shadow: none;
+			&.grid-3 {
+				grid-template-columns: 1fr 1fr 1fr;
 			}
 
+			.btn {
+				white-space: nowrap;
+
+				@include button-variant(
+					#fff,
+					$gray-500,
+					$body-color,
+					#fff,
+					$gray-500,
+					$body-color
+				);
+
+				&.active {
+					background: $primary;
+					color: #fff;
+				}
+
+				&:focus {
+					box-shadow: none;
+				}
+			}
 		}
-		.badge{
+
+		.badge {
 			border-radius: 3px;
 			font-family: sans-serif;
 			background-color: $primary;
+		}
+	}
+	&-item {
+		.btn-close {
+			position: absolute;
+			top: -5px;
+			right: -5px;
+			background: $orange
+				url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23FFF'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e")
+				center/1em auto no-repeat;
+			font-size: 7px;
+			padding: 5px;
+			display: block;
+			opacity: 0.8;
+			&:hover {
+				background-color: darken($orange, 10%);
+			}
 		}
 	}
 }
