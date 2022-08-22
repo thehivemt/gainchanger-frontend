@@ -58,6 +58,12 @@
 			&:focus{
 				box-shadow: none;
 			}
+
+		}
+		.badge{
+			border-radius: 3px;
+			font-family: sans-serif;
+			background-color: $primary;
 		}
 	}
 }
