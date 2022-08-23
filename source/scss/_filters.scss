@@ -35,6 +35,14 @@
 		.dropdown-menu {
 			width: 200px;
 		}
+		&-labels {
+			display: inline-flex;
+			> span {
+				display: inline-block;
+				@extend .text-truncate;
+				max-width: 4ch;
+			}
+		}
 		&-fields {
 			display: flex;
 			> div {
@@ -50,6 +58,17 @@
 				font-size: 0.7rem;
 				color: $gray-600;
 				margin: 0;
+			}
+			/* Chrome, Safari, Edge, Opera */
+			input::-webkit-outer-spin-button,
+			input::-webkit-inner-spin-button {
+				-webkit-appearance: none;
+				margin: 0;
+			}
+
+			/* Firefox */
+			input[type="number"] {
+				-moz-appearance: textfield;
 			}
 		}
 	}
