@@ -1,7 +1,8 @@
-/* global jQuery, $, filters*/
+/* global jQuery, $, filters, Tooltip*/
 
-//https://gridjs.io/docs/examples/server-side-pagination
-//
+import { Grid, html, h } from "gridjs";
+import Tooltip from "bootstrap/js/dist/tooltip.js";
+
 const FilterTypes = {
 	range: ({ id, title, field, range }) => {
 		let from_args, to_args;
@@ -65,11 +66,10 @@ const FilterTypes = {
 	},
 };
 
-function addFilter(id) {
-	$(FilterTypes[filters[id].type](filters[id])).insertBefore(
-		"#addFilterButton"
-	);
+function addFilter(filter) {
+	$(FilterTypes[filter.type](filter)).insertBefore("#addFilterButton");
 }
+
 function removeFilter(id) {
 	$(`#filter_${id}`).remove();
 	$(`#addFilterButtonActions [data-id="${id}"]`)
@@ -78,57 +78,165 @@ function removeFilter(id) {
 }
 
 jQuery(document).ready(function ($) {
-	Object.keys(filters).forEach((key) => {
-		const item = filters[key];
-		$("#addFilterButtonActions").append(
-			`<button type="button" class="btn btn-sm" data-bs-toggle="button" data-id="${key}">${item.title}</button>`
-		);
-	});
-
-	$("[data-s2]").select2({
-		theme: "bootstrap-5",
-	});
-
-	$("body")
-		.on("click", ".filter-item .btn-close", function (event) {
-			event.preventDefault();
-			const id = $(this).closest(".filter-item").data("id");
-			removeFilter(id);
-		})
-		.on("click", "#addFilterButtonActions .btn", function (event) {
-			event.preventDefault();
-			const id = $(this).data("id");
-			if (filters[id]) {
-				filters[id].id = id;
-				if ($(this).is(".active")) {
-					$(this).prop("disabled", true);
-					addFilter(id);
-				}
-			}
-		})
-		.on("click", ".filter-tags-buttons button", function (event) {
-			event.preventDefault();
-			const p = $(this).closest(".filter-tags-buttons"),
-				b = $(".btn > .badge", $(this).closest(".filter-item")),
-				v = p.find("button.active").toArray().map((i)=>$(i).text()).join(','),
-				num = p.find("button.active").length,
-				f = $(this).closest(".filter-tags").find('input[type=hidden]');
-
-			if (num) {
-				b.show();
-			} else {
-				b.hide();
-			}
-
-			b.text(num);
-			f.val(v);
-		})
-		.on("keyup", ".filter-range-fields input", function (event) {
-			$(`[data-id=${$(this).data("label")}]`).text($(this).val());
+	$.getJSON("data/marketplace.json", function (settings) {
+		Object.keys(settings.filters).forEach((key) => {
+			const item = settings.filters[key];
+			$("#addFilterButtonActions").append(
+				`<button type="button" class="btn btn-sm" data-bs-toggle="button" data-id="${key}">${item.title}</button>`
+			);
 		});
 
-	$("#MarketplaceFilters").on("submit", function (event) {
-		event.preventDefault();
-		$("#output").html($(this).serialize().split("&").join("\r\n"));
+		$("[data-s2]").select2({
+			theme: "bootstrap-5",
+		});
+
+		$("body")
+			.on("click", ".filter-item .btn-close", function (event) {
+				event.preventDefault();
+				const id = $(this).closest(".filter-item").data("id");
+				removeFilter(id);
+			})
+			.on("click", "#addFilterButtonActions .btn", function (event) {
+				event.preventDefault();
+				const id = $(this).data("id");
+				if (settings.filters[id]) {
+					settings.filters[id].id = id;
+					if ($(this).is(".active")) {
+						$(this).prop("disabled", true);
+						addFilter(settings.filters[id]);
+					}
+				}
+			})
+			.on("click", ".filter-tags-buttons button", function (event) {
+				event.preventDefault();
+				const p = $(this).closest(".filter-tags-buttons"),
+					b = $(".btn > .badge", $(this).closest(".filter-item")),
+					v = p
+						.find("button.active")
+						.toArray()
+						.map((i) => $(i).text())
+						.join(","),
+					num = p.find("button.active").length,
+					f = $(this)
+						.closest(".filter-tags")
+						.find("input[type=hidden]");
+
+				if (num) {
+					b.show();
+				} else {
+					b.hide();
+				}
+
+				b.text(num);
+				f.val(v);
+			})
+			.on("keyup", ".filter-range-fields input", function (event) {
+				$(`[data-id=${$(this).data("label")}]`).text($(this).val());
+			});
+
+		const toolTipIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-info-circle-fill" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>`;
+
+		const columns = settings.results.columns.map((i) => {
+			if (typeof i === "object") {
+				return {
+					id: i.name.replace(/[^a-zA-Z0-9]+/g, ""),
+					hidden: "hidden" in i ? i.hidden : false,
+					name:
+						"tooltip" in i
+							? html(
+									`${i.name} <span class="text-light" data-bs-toggle="tooltip" data-bs-title="${i.tooltip}">${toolTipIcon}</span>`
+							  )
+							: i.name,
+				};
+			} else {
+				return i;
+			}
+		});
+
+		columns.push({
+			id: "ViewAction",
+			name: "",
+			sort: false,
+			formatter: (cell, row) => {
+				return h(
+					"button",
+					{
+						className: "btn btn-sm btn-dark",
+						onClick: () => {},
+					},
+					html(`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+						  <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
+						  <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>
+						</svg>`)
+				);
+			},
+		});
+
+		columns.push({
+			id: "CartAction",
+			name: "",
+			sort: false,
+			formatter: (cell, row) => {
+				return h(
+					"button",
+					{
+						className: "btn btn-sm btn-dark",
+						onClick: () => {},
+					},
+					html(`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart-fill" viewBox="0 0 16 16">
+							  <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+							</svg>`)
+				);
+			},
+		});
+
+		let grid;
+
+		$("#MarketplaceSubmitBtn").on("click", function (event) {
+			event.preventDefault();
+
+			$('#results').remove();
+			$('<div id="results" class="mt-4"></div>').insertAfter('#MarketplaceFilters');
+
+			grid = new Grid({
+				sort: true,
+				pagination: true,
+				autoWidth: true,
+				columns: columns,
+				className: {
+					table: "table table-hover table-striped",
+					thead: "table-dark",
+				},
+				server: {
+					url: "api/results.php",
+					then: (data) => {
+						console.log(data);
+						return data.map((r) => [
+							r.domain_name,
+							r.language,
+							r.indexed_pages,
+							r.dr,
+							r.da,
+							r.tf,
+							r.niche,
+							r.traffic,
+							r.price,
+							null,
+							null,
+						]);
+					},
+				},
+			}).render(document.getElementById("results"));
+
+			const tooltipTriggerList = document.querySelectorAll(
+				'[data-bs-toggle="tooltip"]'
+			);
+
+			const tooltipList = [...tooltipTriggerList].map(
+				(tooltipTriggerEl) => new Tooltip(tooltipTriggerEl)
+			);
+
+			$("#output").html($('#MarketplaceFilters').serialize().split("&").join("\r\n"));
+		});
 	});
 });

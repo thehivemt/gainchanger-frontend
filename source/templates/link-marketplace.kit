@@ -345,7 +345,7 @@
 			</div>
 		</div>
 	</div>
-	<button type="submit" class="btn btn-primary btn-lg mt-4">Search</button>
+	<button id="MarketplaceSubmitBtn" class="btn btn-primary btn-lg mt-3">Search</button>
 </form>
 
 <pre id="output" class="my-4 bg-light p-4"></pre>
@@ -353,71 +353,5 @@
 <!-- @import "partials/dashboard-end.kit" -->
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-<script type="text/javascript">
-const filters = {
-	"market_niche" : {
-		type: "tags",
-		title: "Market Niche",
-		items: [
-			{ id: "crypto", title: "Crypto" },
-			{ id: "casino", title: "Casino" },
-			{ id: "adult", title: "Adult" },
-			{ id: "cbd", title: "CBD" },
-			{ id: "pay_day", title: "Pay Day" },
-		],
-	},
-	"domain_price" : {
-		type: "range",
-		field: "number",
-		title: "Domain Price",
-		range: {
-			from: { min: "", max: "", placeholder:"0" },
-			to: { min: "", max: "", placeholder:"∞" },
-		}
-	},
-	"referring_domain": {
-		type: "range",
-		field: "number",
-		title: "Referring Domain",
-		range: {
-			from: { min: "", max: "", placeholder:"0" },
-			to: { min: "", max: "", placeholder:"∞" },
-		}
-	},
-	"indexed_pages": {
-		type: "range",
-		field: "text",
-		title: "Indexed Pages",
-		range: {
-			from: { min: "", max: "", placeholder:"0" },
-			to: { min: "", max: "", placeholder:"∞" },
-		}
-	},
-	"filter_range": {
-		type: "range",
-		field: "number",
-		title: "Filter Range",
-		range: {
-			from: { min: "", max: "", placeholder:"0" },
-			to: { min: "", max: "", placeholder:"∞" },
-		}
-	},
-	"filter_tags": {
-		type: "tags",
-		title: "Filter Tags",
-		cols: 3,
-		items: [
-			{ id: "tag_1", title: "Tag 1" },
-			{ id: "tag_2", title: "Tag 2" },
-			{ id: "tag_3", title: "Tag 3" },
-			{ id: "tag_4", title: "Tag 4" },
-			{ id: "tag_5", title: "Tag 5" },
-			{ id: "tag_6", title: "Tag 6" },
-			{ id: "tag_7", title: "Tag 7" },
-			{ id: "tag_8", title: "Tag 8" },
-		],
-	},
-};
-</script>
 <script src="js/marketplace-min.js"></script>
 <!-- @import "partials/doc-end.kit" -->
