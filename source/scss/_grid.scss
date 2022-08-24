@@ -15,6 +15,10 @@ table.gridjs-table{
   margin-bottom: 0;
 }
 
+th.gridjs-th{
+  vertical-align: top;
+}
+
 th.gridjs-th .gridjs-th-content {
   display: inline-block;
   font-weight: normal;

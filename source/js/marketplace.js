@@ -40,13 +40,13 @@ const FilterTypes = {
 		`;
 	},
 	tags: ({ id, title, items, cols }) => {
-		const buttons = items
-			.map(
-				(item) =>
-					`<button type="button" class="btn btn-sm" data-bs-toggle="button" data-id="${item.id}">${item.title}</button>`
-			)
-			.join("");
 		const grid = cols ? `grid-${cols}` : "grid-3";
+		const buttons = items
+			.map((item) => {
+				const active = item.active ? "active" : "";
+				return `<button type="button" class="btn btn-sm ${active}" data-bs-toggle="button" data-id="${item.id}">${item.title}</button>`;
+			})
+			.join("");
 		return `
 		<div class="filter-item filter-tags" id="filter_${id}" data-id="${id}">
 			<div class="dropdown">
@@ -77,14 +77,25 @@ function removeFilter(id) {
 		.removeClass("active");
 }
 
-function gridColumns() {
+function gridColumns(toShow) {
 	const toolTipIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-info-circle-fill" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>`;
 
 	const columns = settings.results.columns.map((i) => {
 		if (typeof i === "object") {
+			const id = i.name.replace(/[^a-zA-Z0-9]+/g, "");
+
+			let hidden = false;
+
+			if (toShow) {
+				hidden = !toShow.includes(id);
+			} else if ("hidden" in i) {
+				hidden = i.hidden;
+			}
+
 			return {
-				id: i.name.replace(/[^a-zA-Z0-9]+/g, ""),
-				hidden: "hidden" in i ? i.hidden : false,
+				id: id,
+				title: i.name,
+				hidden: hidden,
 				name:
 					"tooltip" in i
 						? html(
@@ -111,7 +122,40 @@ function gridColumns() {
 	return columns;
 }
 
-let grid;
+let grid, loadedData;
+
+function getFormData() {
+	const data = {};
+	$("#marketplaceFilters")
+		.serializeArray()
+		.forEach((i) => {
+			if (i.value.trim() != "") {
+				data[i.name] = i.value;
+			}
+		});
+
+	console.log(data);
+
+	return data;
+}
+
+function parseData(data) {
+	loadedData = data.map((r) => [
+		r.domain_name,
+		r.language,
+		r.indexed_pages,
+		r.dr,
+		r.da,
+		r.tf,
+		r.niche,
+		r.traffic,
+		r.price,
+		null,
+		null,
+	]);
+
+	return loadedData;
+}
 
 jQuery(document).ready(function ($) {
 	Object.keys(settings.filters).forEach((key) => {
@@ -150,7 +194,7 @@ jQuery(document).ready(function ($) {
 					.find("button.active")
 					.toArray()
 					.map((i) => $(i).text())
-					.join(","),
+					.join(", "),
 				num = p.find("button.active").length,
 				f = $(this).closest(".filter-tags").find("input[type=hidden]");
 
@@ -167,39 +211,35 @@ jQuery(document).ready(function ($) {
 			$(`[data-id=${$(this).data("label")}]`).text($(this).val());
 		});
 
-	$("#MarketplaceSubmitBtn").on("click", function (event) {
+	$("#marketplaceSubmitBtn").on("click", function (event) {
 		event.preventDefault();
 
 		$("#results").remove();
-		$('<div id="results" class="mt-4"></div>').insertAfter(
-			"#MarketplaceFilters"
+		$('<div id="results" class="mt-1"></div>').insertAfter(
+			"#marketplaceFilters"
 		);
 
 		grid = new Grid({
 			sort: true,
-			pagination: true,
+			pagination: {
+				enabled: true,
+				limit: 5,
+				server: {
+					url: (prev, page, limit) =>
+						`${prev}?limit=${limit}&offset=${page * limit}`,
+				},
+			},
 			columns: gridColumns(),
 			className: {
 				table: "table table-hover table-striped",
 				thead: "table-dark",
 			},
 			server: {
-				url: "api/results.php",
+				url: "api/results.php?" + $("#marketplaceFilters").serialize(),
 				then: (data) => {
-					return data.map((r) => [
-						r.domain_name,
-						r.language,
-						r.indexed_pages,
-						r.dr,
-						r.da,
-						r.tf,
-						r.niche,
-						r.traffic,
-						r.price,
-						null,
-						null,
-					]);
+					return parseData(data.results);
 				},
+				total: data => data.count
 			},
 		}).render(document.getElementById("results"));
 
@@ -211,8 +251,51 @@ jQuery(document).ready(function ($) {
 			(tooltipTriggerEl) => new Tooltip(tooltipTriggerEl)
 		);
 
+		console.log($("#marketplaceFilters").serialize());
+
 		$("#output").html(
-			$("#MarketplaceFilters").serialize().split("&").join("\r\n")
+			$("#marketplaceFilters").serialize().split("&").join("\r\n")
 		);
+	});
+
+	//add filters to customise table
+
+	gridColumns()
+		.map((i) => ({
+			id: i.id,
+			title: i.title,
+			active: !i.hidden,
+		}))
+		.forEach((item) => {
+			$("#customiseTableColumns").append(
+				`<button type="button" class="btn btn-sm ${
+					item.active && "active"
+				}" data-bs-toggle="button" data-id="${item.id}">${
+					item.title
+				}</button>`
+			);
+		});
+
+	$("#customiseTableColumns").on("click", "button", function (event) {
+		event.preventDefault();
+
+		if (grid) {
+			const currentPage = $(".gridjs-currentPage").text();
+			const toShow = $(event.delegateTarget)
+				.find("button.active")
+				.toArray()
+				.map((i) => $(i).data("id"));
+
+			grid.updateConfig({
+				columns: gridColumns(toShow),
+				server: false,
+				data: loadedData,
+				pagination: {
+					page: currentPage - 1,
+				},
+			});
+
+			grid.forceRender();
+		}
 	});
 });
