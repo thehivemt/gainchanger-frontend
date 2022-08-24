@@ -5,24 +5,33 @@
   width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  border-radius: 8px 8px 0 0;
+  border-radius: 8px;
   display: block;
   border:1px solid $border-color;
+  border-bottom:0;
+}
+
+table.gridjs-table{
+  margin-bottom: 0;
 }
 
 th.gridjs-th .gridjs-th-content {
-  text-overflow: ellipsis;
-  overflow: hidden;
-  width: 100%;
-  float: left;
+  display: inline-block;
+  font-weight: normal;
+  font-size: $font-size-sm;
+  > span {
+    display: inline-flex;
+  }
 }
 
-th.gridjs-th-sort .gridjs-th-content {
-  width: calc(100% - 15px);
+th.gridjs-th-sort  {
+  &:hover{
+    background-color: lighten($dark, 8%);
+  }
 }
 
 .gridjs-pagination {
-  color: #3d4044;
+  color: $body-color;
 }
 .gridjs-pagination::after {
   content: "";
@@ -38,7 +47,7 @@ th.gridjs-th-sort .gridjs-th-content {
 }
 .gridjs-pagination .gridjs-pages button {
   padding: 5px 14px;
-  border: 1px solid #d2d6dc;
+  border: 1px solid $table-border-color;
   background-color: #fff;
   border-right: none;
   outline: none;
@@ -47,13 +56,12 @@ th.gridjs-th-sort .gridjs-th-content {
           user-select: none;
 }
 .gridjs-pagination .gridjs-pages button:focus {
-  box-shadow: 0 0 0 2px rgba(149, 189, 243, 0.5);
   position: relative;
   margin-right: -1px;
-  border-right: 1px solid #d2d6dc;
+  border-right: 1px solid $table-border-color;
 }
 .gridjs-pagination .gridjs-pages button:hover {
-  background-color: #f7f7f7;
+  background-color: $gray-100;
   color: rgb(60, 66, 87);
   outline: none;
 }
@@ -70,13 +78,13 @@ th.gridjs-th-sort .gridjs-th-content {
   background-color: #fff;
 }
 .gridjs-pagination .gridjs-pages button.gridjs-currentPage {
-  background-color: #f7f7f7;
+  background-color: $gray-100;
   font-weight: bold;
 }
 .gridjs-pagination .gridjs-pages button:last-child {
   border-bottom-right-radius: 6px;
   border-top-right-radius: 6px;
-  border-right: 1px solid #d2d6dc;
+  border-right: 1px solid $table-border-color;
 }
 .gridjs-pagination .gridjs-pages button:first-child {
   border-bottom-left-radius: 6px;
@@ -87,15 +95,16 @@ th.gridjs-th-sort .gridjs-th-content {
 }
 
 button.gridjs-sort {
-  float: right;
-  height: 24px;
+  display: inline-block;
+  transform: translateY(4px);
+  height: 15px;
   width: 13px;
   background-color: transparent;
   background-repeat: no-repeat;
   background-position-x: center;
   cursor: pointer;
   padding: 0;
-  margin: 0;
+  margin: 0 0 0 0.5rem;
   border: none;
   outline: none;
   background-size: contain;
@@ -120,4 +129,20 @@ button.gridjs-sort-desc {
 }
 button.gridjs-sort:focus {
   outline: none;
+}
+
+.gridjs-footer {
+  display: block;
+  position: relative;
+  width: 100%;
+  z-index: 5;
+  padding-top: 1rem;
+  background-color: #fff;
+  border-radius: 0 0 8px 8px;
+  border-bottom-width: 1px;
+  border-color: $table-border-color;
+}
+.gridjs-footer:empty {
+  padding: 0;
+  border: none;
 }

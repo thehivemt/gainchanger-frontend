@@ -361,3 +361,7 @@ body.dashboardSidebar--open {
 		color: #fff;
 	}
 }
+
+.custom-tooltip {
+  --bs-tooltip-bg: var(--bs-primary);
+}
