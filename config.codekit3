@@ -74,7 +74,7 @@
     },
     "\/source\/data\/marketplace.json" : {
       "ft" : 524288,
-      "oA" : 2,
+      "oA" : 1,
       "oAP" : "\/build\/data\/marketplace.json",
       "oF" : 3,
       "oO" : 1,
