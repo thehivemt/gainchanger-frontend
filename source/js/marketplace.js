@@ -109,7 +109,7 @@ function gridColumns(toShow) {
 	});
 
 	columns.push({
-		id: "ViewAction",
+		id: "actions",
 		name: "",
 		sort: false,
 		formatter: (_, row) =>
@@ -155,6 +155,63 @@ function parseData(data) {
 	]);
 
 	return loadedData;
+}
+
+function loadResults(customise) {
+	let page = 0;
+	let columns = gridColumns();
+
+	if (customise) {
+		const currentPage = Number($(".gridjs-currentPage").text());
+		page = currentPage - 1;
+
+		const toShow = $("#customiseTableColumns")
+			.find("button.active")
+			.toArray()
+			.map((i) => $(i).data("id"));
+
+		columns = gridColumns(toShow);
+	}
+
+	$("#results").remove();
+	$('<div id="results" class="mt-1"></div>').insertAfter(
+		"#marketplaceFilters"
+	);
+
+	new Grid({
+		sort: true,
+		pagination: {
+			enabled: true,
+			limit: 10,
+			page: page,
+			server: {
+				url: (prev, page, limit) =>
+					`${prev}?limit=${limit}&offset=${page * limit}`,
+			},
+		},
+		// pagination: true,
+		columns: columns,
+		className: {
+			table: "table table-hover table-striped",
+			thead: "table-dark",
+		},
+		server: {
+			url: "api/results.php",
+			then: (data) => {
+				console.log(data);
+				return parseData(data.results);
+			},
+			total: (data) => data.count,
+		},
+	}).render(document.getElementById("results"));
+
+	const tooltipTriggerList = document.querySelectorAll(
+		'[data-bs-toggle="tooltip"]'
+	);
+
+	const tooltipList = [...tooltipTriggerList].map(
+		(tooltipTriggerEl) => new Tooltip(tooltipTriggerEl)
+	);
 }
 
 jQuery(document).ready(function ($) {
@@ -214,44 +271,7 @@ jQuery(document).ready(function ($) {
 	$("#marketplaceSubmitBtn").on("click", function (event) {
 		event.preventDefault();
 
-		$("#results").remove();
-		$('<div id="results" class="mt-1"></div>').insertAfter(
-			"#marketplaceFilters"
-		);
-
-		grid = new Grid({
-			sort: true,
-			pagination: {
-				enabled: true,
-				limit: 5,
-				server: {
-					url: (prev, page, limit) =>
-						`${prev}?limit=${limit}&offset=${page * limit}`,
-				},
-			},
-			columns: gridColumns(),
-			className: {
-				table: "table table-hover table-striped",
-				thead: "table-dark",
-			},
-			server: {
-				url: "api/results.php?" + $("#marketplaceFilters").serialize(),
-				then: (data) => {
-					return parseData(data.results);
-				},
-				total: data => data.count
-			},
-		}).render(document.getElementById("results"));
-
-		const tooltipTriggerList = document.querySelectorAll(
-			'[data-bs-toggle="tooltip"]'
-		);
-
-		const tooltipList = [...tooltipTriggerList].map(
-			(tooltipTriggerEl) => new Tooltip(tooltipTriggerEl)
-		);
-
-		console.log($("#marketplaceFilters").serialize());
+		loadResults();
 
 		$("#output").html(
 			$("#marketplaceFilters").serialize().split("&").join("\r\n")
@@ -267,35 +287,24 @@ jQuery(document).ready(function ($) {
 			active: !i.hidden,
 		}))
 		.forEach((item) => {
-			$("#customiseTableColumns").append(
-				`<button type="button" class="btn btn-sm ${
-					item.active && "active"
-				}" data-bs-toggle="button" data-id="${item.id}">${
-					item.title
-				}</button>`
-			);
+			if (item.id !== "actions") {
+				$("#customiseTableColumns").append(
+					`<button type="button" class="btn btn-sm ${
+						item.active && "active"
+					}" data-bs-toggle="button" data-id="${item.id}">${
+						item.title
+					}</button>`
+				);
+			}
 		});
 
 	$("#customiseTableColumns").on("click", "button", function (event) {
 		event.preventDefault();
 
 		if (grid) {
-			const currentPage = $(".gridjs-currentPage").text();
-			const toShow = $(event.delegateTarget)
-				.find("button.active")
-				.toArray()
-				.map((i) => $(i).data("id"));
-
-			grid.updateConfig({
-				columns: gridColumns(toShow),
-				server: false,
-				data: loadedData,
-				pagination: {
-					page: currentPage - 1,
-				},
-			});
-
-			grid.forceRender();
+			let p = 1;
 		}
+
+		loadResults(true);
 	});
 });
