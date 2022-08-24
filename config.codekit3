@@ -72,14 +72,6 @@
       "rFN" : 0,
       "uCM" : 0
     },
-    "\/source\/data\/marketplace.json" : {
-      "ft" : 524288,
-      "oA" : 1,
-      "oAP" : "\/build\/data\/marketplace.json",
-      "oF" : 3,
-      "oO" : 1,
-      "oS" : 0
-    },
     "\/source\/img\/0000_gainchanger.jpg" : {
       "ft" : 16384,
       "iS" : 85316,
