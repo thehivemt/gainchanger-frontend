@@ -80,6 +80,7 @@ function parseColumns() {
 			i.id = "id" in i ? i.id : i.name.replace(/[^a-zA-Z0-9]+/g, "");
 			i.hidden = "hidden" in i ? i.hidden : false;
 			i.title = i.name;
+			i.sort = "sort" in i ? i.sort : true;
 			return i;
 		} else {
 			return i;
@@ -97,9 +98,16 @@ function gridColumns() {
 
 	const columns = parseColumns().map((i) => {
 		if (typeof i === "object") {
+			let formatter = null;
+			if ("formatter" in i && typeof i.formatter === "function") {
+				formatter = (cell) => html(i.formatter(cell));
+			}
+
 			return {
 				id: i.id,
 				hidden: !toShow.includes(i.id),
+				sort: i.sort,
+				formatter,
 				name:
 					"tooltip" in i
 						? html(
@@ -143,7 +151,10 @@ function getFormData() {
 
 function parseData(data) {
 	const properties = Object.fromEntries(gridColumns().map((k) => [k.id, ""]));
-	return data.map((r) => Object.assign({}, properties, r));
+	return data.map((r) => {
+		console.log(r);
+		return Object.assign({}, properties, r);
+	});
 }
 
 function getRequestURL(params = {}) {
@@ -172,9 +183,7 @@ function getRequestURL(params = {}) {
 		searchParams.set("offset", page * limit);
 	}
 
-	$("#output").html(
-		searchParams.toString().split("&").join("\r\n")
-	);
+	$("#output").html(searchParams.toString().split("&").join("\r\n"));
 
 	return `${url.origin}${url.pathname}?${searchParams.toString()}`;
 }
@@ -203,9 +212,8 @@ function loadResults(customise) {
 					const col = columns[0];
 					const dir = col.direction === 1 ? "asc" : "desc";
 					const order = gridColumns()[col.index].id;
-					
-					return getRequestURL({ prev, order, dir });
 
+					return getRequestURL({ prev, order, dir });
 				},
 			},
 		},
@@ -214,7 +222,8 @@ function loadResults(customise) {
 			limit: 10,
 			page: page,
 			server: {
-				url: (prev, page, limit) => getRequestURL({ prev, page, limit }),
+				url: (prev, page, limit) =>
+					getRequestURL({ prev, page, limit }),
 			},
 		},
 		columns: columns,
@@ -225,7 +234,6 @@ function loadResults(customise) {
 		server: {
 			url: getRequestURL(),
 			then: (data) => {
-				// console.log(data);
 				return parseData(data.results);
 			},
 			total: (data) => data.count,
@@ -242,7 +250,6 @@ function loadResults(customise) {
 }
 
 jQuery(document).ready(function ($) {
-
 	Object.keys(settings.filters).forEach((key) => {
 		const item = settings.filters[key];
 		$("#addFilterButtonActions").append(

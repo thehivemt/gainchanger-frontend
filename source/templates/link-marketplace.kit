@@ -477,10 +477,18 @@ const settings = {
 				"hidden" : true
 			},
 			{
-				"id": "Niche",
-				"name": "Niche",
-				"tooltip": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-				"hidden" : false
+				id: "Niche",
+				name: "Niche",
+				tooltip: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+				hidden : false,
+				sort: false,
+				formatter: (value) => {
+					return value.split(",").map((v)=>{
+						//expecting tag1,tag2,etc
+						const filename = v.replace(/[^a-zA-Z0-9]+/g, "").toLowerCase();
+						return `<img class="icon" title="${v}" src="img/icons/${filename}.svg">`;
+					}).join("");
+				}
 			},
 			{
 				"id": "Traffic",
