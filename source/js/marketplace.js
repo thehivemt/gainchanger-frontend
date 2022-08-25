@@ -77,25 +77,32 @@ function removeFilter(id) {
 		.removeClass("active");
 }
 
-function gridColumns(toShow) {
+function parseColumns() {
+	return settings.results.columns.map((i) => {
+		if (typeof i === "object") {
+			i.id = "id" in i ? i.id : i.name.replace(/[^a-zA-Z0-9]+/g, "");
+			i.hidden = "hidden" in i ? i.hidden : false;
+			i.title = i.name;
+			return i;
+		} else {
+			return i;
+		}
+	});
+}
+
+function gridColumns() {
+	const toShow = $("#customiseTableColumns")
+		.find("button.active")
+		.toArray()
+		.map((i) => $(i).data("id"));
+
 	const toolTipIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-info-circle-fill" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>`;
 
-	const columns = settings.results.columns.map((i) => {
+	const columns = parseColumns().map((i) => {
 		if (typeof i === "object") {
-			const id = "id" in i ? i.id : i.name.replace(/[^a-zA-Z0-9]+/g, "");
-
-			let hidden = false;
-
-			if (toShow) {
-				hidden = !toShow.includes(id);
-			} else if ("hidden" in i) {
-				hidden = i.hidden;
-			}
-
 			return {
-				id: id,
-				title: i.name,
-				hidden: hidden,
+				id: i.id,
+				hidden: !toShow.includes(i.id),
 				name:
 					"tooltip" in i
 						? html(
@@ -143,13 +150,21 @@ function parseData(data) {
 }
 
 function getRequestURL(params = {}) {
-	const { prev, limit, page } = params;
+	const { prev, limit, page, order, dir } = params;
 	const requestURL = "prev" in params ? params.prev : settings.requestURL;
 	const url = new URL(requestURL);
 	const searchParams = new URLSearchParams(url.search);
 
 	for (const [key, value] of Object.entries(getFormData())) {
 		searchParams.set(key, value);
+	}
+
+	if (order) {
+		searchParams.set("order", order);
+	}
+
+	if (dir) {
+		searchParams.set("dir", dir);
 	}
 
 	if (limit) {
@@ -159,6 +174,10 @@ function getRequestURL(params = {}) {
 	if (page) {
 		searchParams.set("offset", page * limit);
 	}
+
+	$("#output").html(
+		searchParams.toString().split("&").join("\r\n")
+	);
 
 	return `${url.origin}${url.pathname}?${searchParams.toString()}`;
 }
@@ -170,13 +189,6 @@ function loadResults(customise) {
 	if (customise) {
 		const currentPage = Number($(".gridjs-currentPage").text());
 		page = currentPage - 1;
-
-		const toShow = $("#customiseTableColumns")
-			.find("button.active")
-			.toArray()
-			.map((i) => $(i).data("id"));
-
-		columns = gridColumns(toShow);
 	}
 
 	$("#results").remove();
@@ -194,12 +206,9 @@ function loadResults(customise) {
 					const col = columns[0];
 					const dir = col.direction === 1 ? "asc" : "desc";
 					const order = gridColumns()[col.index].id;
+					
+					return getRequestURL({ prev, order, dir });
 
-					// console.log(gridColumns()[col.index]);
-
-					console.log(`${prev}?order=${order}&dir=${dir}`);
-
-					return `${prev}?order=${order}&dir=${dir}`;
 				},
 			},
 		},
@@ -208,11 +217,9 @@ function loadResults(customise) {
 			limit: 10,
 			page: page,
 			server: {
-				url: (prev, page, limit) =>
-					getRequestURL({ prev, page, limit }),
+				url: (prev, page, limit) => getRequestURL({ prev, page, limit }),
 			},
 		},
-		// pagination: true,
 		columns: columns,
 		className: {
 			table: "table table-hover table-striped",
@@ -238,6 +245,7 @@ function loadResults(customise) {
 }
 
 jQuery(document).ready(function ($) {
+
 	Object.keys(settings.filters).forEach((key) => {
 		const item = settings.filters[key];
 		$("#addFilterButtonActions").append(
@@ -293,17 +301,12 @@ jQuery(document).ready(function ($) {
 
 	$("#marketplaceSubmitBtn").on("click", function (event) {
 		event.preventDefault();
-
 		loadResults();
-
-		$("#output").html(
-			$("#marketplaceFilters").serialize().split("&").join("\r\n")
-		);
 	});
 
 	//add filters to customise table
 
-	gridColumns()
+	parseColumns()
 		.map((i) => ({
 			id: i.id,
 			title: i.title,
