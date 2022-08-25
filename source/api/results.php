@@ -2,6 +2,7 @@
 
 $count = 1000;
 $limit = empty($_REQUEST['limit']) ? 10 : $_REQUEST['limit'];
+$offset = empty($_REQUEST['offset']) ? 10 : $_REQUEST['offset'];
 
 $languages = [
 	"Arabic",
@@ -114,7 +115,7 @@ $results = [];
 
 for ($i = 0; $i < $limit; $i++) {
 
-	$id = $_REQUEST['offset'] + $i + 1;
+	$id = $offset + $i + 1;
 	$language = empty($_REQUEST['language']) ? array_rand(array_flip($languages), 1) : $_REQUEST['language'];
 	$niche_str = empty($_REQUEST['Niche']) ? implode(", ", (array) array_rand(array_flip($niche), rand(1, 4))) : $_REQUEST['Niche'];
 	$DomainName = empty($_REQUEST['DomainName']) ? array_rand(array_flip($domains), 1) : $_REQUEST['DomainName'];

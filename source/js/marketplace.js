@@ -122,7 +122,7 @@ function gridColumns(toShow) {
 	return columns;
 }
 
-let grid, loadedData;
+let grid;
 
 function getFormData() {
 	const data = {};
@@ -140,21 +140,8 @@ function getFormData() {
 }
 
 function parseData(data) {
-	loadedData = data.map((r) => [
-		r.DomainName,
-		r.Language,
-		r.IndexedPages,
-		r.DR,
-		r.DA,
-		r.TF,
-		r.Niche,
-		r.Traffic,
-		r.Price,
-		null,
-		null,
-	]);
-
-	return loadedData;
+	const properties = Object.fromEntries(gridColumns().map(k=>[k.id,'']));
+	return data.map((r) => Object.assign({},properties,r))
 }
 
 function loadResults(customise) {
