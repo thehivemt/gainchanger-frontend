@@ -82,7 +82,7 @@ function gridColumns(toShow) {
 
 	const columns = settings.results.columns.map((i) => {
 		if (typeof i === "object") {
-			const id = ("id" in i) ? i.id : i.name.replace(/[^a-zA-Z0-9]+/g, "");
+			const id = "id" in i ? i.id : i.name.replace(/[^a-zA-Z0-9]+/g, "");
 
 			let hidden = false;
 
@@ -134,14 +134,33 @@ function getFormData() {
 			}
 		});
 
-	console.log(data);
-
 	return data;
 }
 
 function parseData(data) {
-	const properties = Object.fromEntries(gridColumns().map(k=>[k.id,'']));
-	return data.map((r) => Object.assign({},properties,r))
+	const properties = Object.fromEntries(gridColumns().map((k) => [k.id, ""]));
+	return data.map((r) => Object.assign({}, properties, r));
+}
+
+function getRequestURL(params = {}) {
+	const { prev, limit, page } = params;
+	const requestURL = "prev" in params ? params.prev : settings.requestURL;
+	const url = new URL(requestURL);
+	const searchParams = new URLSearchParams(url.search);
+
+	for (const [key, value] of Object.entries(getFormData())) {
+		searchParams.set(key, value);
+	}
+
+	if (limit) {
+		searchParams.set("limit", limit);
+	}
+
+	if (page) {
+		searchParams.set("offset", page * limit);
+	}
+
+	return `${url.origin}${url.pathname}?${searchParams.toString()}`;
 }
 
 function loadResults(customise) {
@@ -173,10 +192,13 @@ function loadResults(customise) {
 					if (!columns.length) return prev;
 
 					const col = columns[0];
-					const dir = col.direction === 1 ? "asc" : "desc";				
+					const dir = col.direction === 1 ? "asc" : "desc";
 					const order = gridColumns()[col.index].id;
 
-					console.log(gridColumns()[col.index]);
+					// console.log(gridColumns()[col.index]);
+
+					console.log(`${prev}?order=${order}&dir=${dir}`);
+
 					return `${prev}?order=${order}&dir=${dir}`;
 				},
 			},
@@ -187,7 +209,7 @@ function loadResults(customise) {
 			page: page,
 			server: {
 				url: (prev, page, limit) =>
-					`${prev}?limit=${limit}&offset=${page * limit}`,
+					getRequestURL({ prev, page, limit }),
 			},
 		},
 		// pagination: true,
@@ -197,7 +219,7 @@ function loadResults(customise) {
 			thead: "table-dark",
 		},
 		server: {
-			url: "api/results.php",
+			url: getRequestURL(),
 			then: (data) => {
 				// console.log(data);
 				return parseData(data.results);
@@ -305,6 +327,5 @@ jQuery(document).ready(function ($) {
 		if (grid) {
 			loadResults(true);
 		}
-
 	});
 });
