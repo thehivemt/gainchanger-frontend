@@ -30,9 +30,6 @@ const FilterTypes = {
 							<input name="${id}_to" data-label="${id}_to" class="form-control" ${to_args}>
 						</div>
 					</div>
-					<div class="d-grid">
-						<button class="btn btn-primary mt-2">Set Range</button>
-					</div>
 				</div>
 			</div>
 			<div class="btn-close"></div>

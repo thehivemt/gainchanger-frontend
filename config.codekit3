@@ -211,7 +211,7 @@
     "\/source\/js\/marketplace.js" : {
       "bF" : 4,
       "ft" : 64,
-      "ma" : 1,
+      "ma" : 0,
       "mi" : 1,
       "oA" : 0,
       "oAP" : "\/build\/js\/marketplace-min.js",
