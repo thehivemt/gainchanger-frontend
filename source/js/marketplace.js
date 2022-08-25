@@ -103,10 +103,9 @@ function gridColumns() {
 				formatter = (cell) => html(i.formatter(cell));
 			}
 
-			return {
+			const obj = {
 				id: i.id,
 				hidden: !toShow.includes(i.id),
-				sort: i.sort,
 				formatter,
 				name:
 					"tooltip" in i
@@ -115,6 +114,12 @@ function gridColumns() {
 						  )
 						: i.name,
 			};
+
+			if (i.sort == false) {
+				obj.sort = false;
+			}
+
+			return obj;
 		} else {
 			return i;
 		}
