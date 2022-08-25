@@ -7,10 +7,10 @@
 	<div class="filters">
 		<div class="filter-row">
 			<div class="filter-item filter-item-domain">
-				<input type="text" name="domain_name" class="form-control" placeholder="Domain name">
+				<input type="text" name="DomainName" class="form-control" placeholder="Domain name">
 			</div>
 			<div class="filter-item">
-				<select name="tld" id="tld" class="form-select" data-s2 data-placeholder="TLD">
+				<select name="TLD" id="TLD" class="form-select" data-s2 data-placeholder="TLD">
 					<option></option>
 					<option>.com</option>
 					<option>.net</option>
@@ -30,7 +30,7 @@
 				</select>
 			</div>
 			<div class="filter-item">
-				<select name="language" id="language" class="form-select" data-s2 data-placeholder="Language">
+				<select name="Language" id="Language" class="form-select" data-s2 data-placeholder="Language">
 					<option></option>
 					<option>Arabic</option>
 					<option>Bengali</option>
@@ -57,7 +57,7 @@
 				</select>
 			</div>
 			<div class="filter-item">
-				<select name="country" id="country" class="form-select" data-s2 data-placeholder="Country">
+				<select name="Country" id="Country" class="form-select" data-s2 data-placeholder="Country">
 					<option value=""></option>
 					<option>Afghanistan</option>
 					<option>Åland Islands</option>
@@ -309,17 +309,17 @@
 			<div class="filter-item filter-range">
 				<div class="dropdown">
 					<button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown">
-					Global Traffic <div class="filter-range-labels"><span data-id="global_traffic_from" class="ms-2">0</span> <span class="mx-1">-</span> <span data-id="global_traffic_to">∞</span></div>
+					Global Traffic <div class="filter-range-labels"><span data-id="GlobalTrafficFrom" class="ms-2">0</span> <span class="mx-1">-</span> <span data-id="GlobalTrafficTo">∞</span></div>
 					</button>
 					<div class="dropdown-menu p-3">
 						<div class="filter-range-fields">
 							<div>
 								<label class="form-label">From</label>
-								<input name="global_traffic_from" data-label="global_traffic_from" type="text" class="form-control" placeholder="0">
+								<input name="GlobalTrafficFrom" data-label="GlobalTrafficFrom" type="text" class="form-control" placeholder="0">
 							</div>
 							<div>
 								<label class="form-label">To</label>
-								<input name="global_traffic_to" data-label="global_traffic_to" type="text" class="form-control" placeholder="∞">
+								<input name="GlobalTrafficTo" data-label="GlobalTrafficTo" type="text" class="form-control" placeholder="∞">
 							</div>
 						</div>
 						<div class="d-grid">
@@ -372,7 +372,7 @@
 <script>
 	const settings = {
 	"filters": {
-		"market_niche": {
+		"Niche": {
 			"type": "tags",
 			"title": "Market Niche",
 			"items": [
@@ -383,7 +383,7 @@
 				{ "id": "pay_day", "title": "Pay Day" }
 			]
 		},
-		"domain_price": {
+		"Price": {
 			"type": "range",
 			"field": "number",
 			"title": "Domain Price",
@@ -392,7 +392,7 @@
 				"to": { "min": "", "max": "", "placeholder": "∞" }
 			}
 		},
-		"referring_domain": {
+		"DR": {
 			"type": "range",
 			"field": "number",
 			"title": "Referring Domain",
@@ -401,7 +401,7 @@
 				"to": { "min": "", "max": "", "placeholder": "∞" }
 			}
 		},
-		"indexed_pages": {
+		"IndexedPages": {
 			"type": "range",
 			"field": "text",
 			"title": "Indexed Pages",
@@ -410,7 +410,7 @@
 				"to": { "min": "", "max": "", "placeholder": "∞" }
 			}
 		},
-		"filter_range": {
+		"FilterRangeExample": {
 			"type": "range",
 			"field": "number",
 			"title": "Filter Range",
@@ -419,7 +419,7 @@
 				"to": { "min": "", "max": "", "placeholder": "∞" }
 			}
 		},
-		"filter_tags": {
+		"FilterTagsExample": {
 			"type": "tags",
 			"title": "Filter Tags",
 			"cols": 3,
@@ -438,45 +438,54 @@
 	"results": {
 		"columns": [
 			{
+				"id": "DomainName",
 				"name": "Domain Name",
 				"tooltip": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				"hidden" : false
 			},
 			{
+				"id": "Language",
 				"name": "Language",
 				"tooltip": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				"hidden" : false
 			},
 			{
+				"id": "IndexedPages",
 				"name": "Indexed Pages",
 				"tooltip": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 			},
 			{
+				"id": "DR",
 				"name": "DR",
 				"tooltip": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				"hidden" : false
 			},
 			{
+				"id": "DA",
 				"name": "DA",
 				"tooltip": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				"hidden" : true
 			},
 			{
+				"id": "TF",
 				"name": "TF",
 				"tooltip": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				"hidden" : true
 			},
 			{
+				"id": "Niche",
 				"name": "Niche",
 				"tooltip": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				"hidden" : false
 			},
 			{
+				"id": "Traffic",
 				"name": "Traffic",
 				"tooltip": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				"hidden" : false
 			},
 			{
+				"id": "Price",
 				"name": "Price",
 				"tooltip": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				"hidden" : true

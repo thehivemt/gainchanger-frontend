@@ -82,7 +82,7 @@ function gridColumns(toShow) {
 
 	const columns = settings.results.columns.map((i) => {
 		if (typeof i === "object") {
-			const id = i.name.replace(/[^a-zA-Z0-9]+/g, "");
+			const id = ("id" in i) ? i.id : i.name.replace(/[^a-zA-Z0-9]+/g, "");
 
 			let hidden = false;
 
@@ -179,7 +179,21 @@ function loadResults(customise) {
 	);
 
 	new Grid({
-		sort: true,
+		sort: {
+			multiColumn: false,
+			server: {
+				url: (prev, columns) => {
+					if (!columns.length) return prev;
+
+					const col = columns[0];
+					const dir = col.direction === 1 ? "asc" : "desc";				
+					const order = gridColumns()[col.index].id;
+
+					console.log(gridColumns()[col.index]);
+					return `${prev}?order=${order}&dir=${dir}`;
+				},
+			},
+		},
 		pagination: {
 			enabled: true,
 			limit: 10,
@@ -198,7 +212,7 @@ function loadResults(customise) {
 		server: {
 			url: "api/results.php",
 			then: (data) => {
-				console.log(data);
+				// console.log(data);
 				return parseData(data.results);
 			},
 			total: (data) => data.count,
