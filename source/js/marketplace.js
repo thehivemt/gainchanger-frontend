@@ -141,15 +141,15 @@ function getFormData() {
 
 function parseData(data) {
 	loadedData = data.map((r) => [
-		r.domain_name,
-		r.language,
-		r.indexed_pages,
-		r.dr,
-		r.da,
-		r.tf,
-		r.niche,
-		r.traffic,
-		r.price,
+		r.DomainName,
+		r.Language,
+		r.IndexedPages,
+		r.DR,
+		r.DA,
+		r.TF,
+		r.Niche,
+		r.Traffic,
+		r.Price,
 		null,
 		null,
 	]);
