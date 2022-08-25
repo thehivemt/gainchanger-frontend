@@ -356,9 +356,6 @@ $countries = [
 	"Zimbabw",
 ];
 
-// $key_values = array_column($records, 'first_name');
-// array_multisort($key_values, SORT_ASC, $records);
-
 $results = [];
 
 for ($i = 0; $i < $limit; $i++) {
@@ -382,10 +379,15 @@ for ($i = 0; $i < $limit; $i++) {
 	];
 }
 
+if (!empty($_REQUEST['order'])) {
+	$keys = array_column($results, $_REQUEST['order']);
+	$dir = !empty($_REQUEST['dir']) && $_REQUEST['dir'] == 'asc' ? SORT_ASC : SORT_DESC;
+	array_multisort($keys, $dir, $results);
+}
+
 $respose = [
 	"count" => $count,
 	"results" => $results,
-	"r" => $_REQUEST,
 ];
 
 echo json_encode($respose);
