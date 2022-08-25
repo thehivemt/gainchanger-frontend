@@ -165,7 +165,7 @@ function loadResults(customise) {
 		"#marketplaceFilters"
 	);
 
-	new Grid({
+	grid = new Grid({
 		sort: {
 			multiColumn: false,
 			server: {
@@ -303,9 +303,8 @@ jQuery(document).ready(function ($) {
 		event.preventDefault();
 
 		if (grid) {
-			let p = 1;
+			loadResults(true);
 		}
 
-		loadResults(true);
 	});
 });
