@@ -2,8 +2,10 @@
 <!-- $description = Link Marketplace-->
 <!-- @import "partials/doc-start.kit" -->
 <!-- @import "partials/dashboard-start.kit" -->
+
 <h1 class="h4 mb-4">Link Marketplace</h1>
-<!-- Steps start -->
+
+<!-- Steps START -->
 <div class="steps">
 	<div class="step active">1</div>
 	<div class="step">2</div>
@@ -13,33 +15,92 @@
 		</svg>
 	</div>
 </div>
-<!-- Steps End -->
+<!-- Steps END -->
+
 <div class="row justify-content-between">
 	<div class="col-md-8">
 		<h4>Request blog post on domain {Domain}</h4>
 		<p>We will contact the publisher to validate pricing of the domain and confirm availability. Once confirmed you will receive a notification to add the anchor text and url.</p>
 	</div>
 </div>
+
 <hr class="pattern dark">
+
 <div class="row my-5 justify-content-between">
 	<div class="col-md-5">
 		<h5>Assign to a project:</h4>
 		<p>We will contact the publisher to validate pricing of the domain and confirm availability. Once confirmed you will receive a notification to add the anchor text and url.</p>
 	</div>
-	<div class="col-md-5">
-		<select name="selectProject" id="selectProject" class="form-select">
+	<div class="col-md-5 text-end">
+		<select name="selectProject" id="selectProject" class="form-select form-select-lg">
 			<option value="">Select Project</option>
 			<option value="Project 1">Project 1</option>
 			<option value="Project 2">Project 2</option>
 			<option value="Project 3">Project 3</option>
 		</select>
-		<button class="btn btn-dark mt-2">
-			<!-- @import "../assets/icons/folder-plus.svg" -->
-			<span class="mb-1">Add Project</span>
+		<button class="btn btn-lg btn-dark mt-2" data-open-panel="addProjectPanel">
+			<span class="me-2"><!-- @import "../../node_modules/bootstrap-icons/icons/clipboard-plus.svg" --></span>
+			Add Project
 		</button>
 	</div>
 </div>
+
 <hr class="pattern dark">
-<button class="btn">Cancel</button>
-<button class="btn">Next</button>
+
+<div class="row justify-content-between">
+	<div class="col-auto">
+		<button class="btn btn-lg btn-dark">
+			<span class="me-2"><!-- @import "../../node_modules/bootstrap-icons/icons/arrow-left.svg" --></span>
+			Cancel
+		</button>
+	</div>
+	<div class="col-auto">
+		<button class="btn btn-lg btn-dark">
+			Next
+			<span class="ms-2"><!-- @import "../../node_modules/bootstrap-icons/icons/arrow-right.svg" --></span>
+		</button>
+	</div>
+</div>
+
+<!-- Modal Add Project START -->
+<div class="panel panel-modal" id="addProjectPanel">
+	<div class="panel-modal-inner shadow">
+		<div class="position-absolute top-0 end-0 p-3">
+			<button class="btn btn-close" data-close-panel="addProjectPanel">
+				<!-- @import "../../node_modules/bootstrap-icons/icons/x.svg" -->
+			</button>
+		</div>
+		<h4>Create Project</h4>
+		<p class="small mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.</p>
+
+		<form action="">
+			<div class="row mb-3">
+				<label for="ProjectName" class="col-md-3 col-form-label">Name</label>
+				<div class="col-md-9"><input type="text" class="form-control" id="ProjectName" placeholder="Project X"></div>
+			</div>
+			<div class="row mb-3">
+				<label for="ProjectURL" class="col-md-3 col-form-label">URL</label>
+				<div class="col-md-9"><input type="text" class="form-control" id="ProjectURL" placeholder="https://example.com"></div>
+			</div>
+			<div class="row mb-3">
+				<label for="ProjectCountry" class="col-md-3 col-form-label">Country</label>
+				<div class="col-md-9">
+					<select name="selectProject" id="selectProject" class="form-select form-select-lg">
+						<!-- @import "partials/select-country-options.kit" -->
+					</select>
+				</div>
+			</div>
+			<div class="d-grid d-md-block text-end">
+				<button class="btn btn-lg btn-primary mt-2" data-open-panel="addProjectPanel">
+					<span class="me-2"><!-- @import "../../node_modules/bootstrap-icons/icons/clipboard-plus.svg" --></span>
+					Add Project
+				</button>
+			</div>
+		</form>
+	</div>
+	<div class="panel-overlay"></div>
+</div>
+<!-- Modal Add Project END -->
+
+<!-- @import "partials/dashboard-end.kit" -->
 <!-- @import "partials/doc-end.kit" -->
