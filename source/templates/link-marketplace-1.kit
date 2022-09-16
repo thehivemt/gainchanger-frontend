@@ -3,7 +3,6 @@
 <!-- @import "partials/doc-start.kit" -->
 <!-- @import "partials/dashboard-start.kit" -->
 <h1 class="h4 mb-4">Link Marketplace</h1>
-
 <!-- Steps start -->
 <div class="steps">
 	<div class="step active">1</div>
@@ -15,32 +14,32 @@
 	</div>
 </div>
 <!-- Steps End -->
-
-
-<h3>Request blog post on domain {Domain}</h3>
-<p>We will contact the publisher to validate pricing of the domain and confirm availability. Once confirmed you will receive a notification to add the anchor text and url.</p>
-
-
-<p>sep</p>
-
-<div>
-	<h4>Assign to a project:</h4>
-	<p>We will contact the publisher to validate pricing of the domain and confirm availability. Once confirmed you will receive a notification to add the anchor text and url.</p>
+<div class="row justify-content-between">
+	<div class="col-md-8">
+		<h4>Request blog post on domain {Domain}</h4>
+		<p>We will contact the publisher to validate pricing of the domain and confirm availability. Once confirmed you will receive a notification to add the anchor text and url.</p>
+	</div>
 </div>
-
-<div>
-
-<select name="selectProject" id="selectProject">
-	<option value=""></option>
-</select>
-
-<button class="btn">Add Project</button>
-	
+<hr class="pattern dark">
+<div class="row my-5 justify-content-between">
+	<div class="col-md-5">
+		<h5>Assign to a project:</h4>
+		<p>We will contact the publisher to validate pricing of the domain and confirm availability. Once confirmed you will receive a notification to add the anchor text and url.</p>
+	</div>
+	<div class="col-md-5">
+		<select name="selectProject" id="selectProject" class="form-select">
+			<option value="">Select Project</option>
+			<option value="Project 1">Project 1</option>
+			<option value="Project 2">Project 2</option>
+			<option value="Project 3">Project 3</option>
+		</select>
+		<button class="btn btn-dark mt-2">
+			<!-- @import "../assets/icons/folder-plus.svg" -->
+			<span class="mb-1">Add Project</span>
+		</button>
+	</div>
 </div>
-
-<p>sep</p>
-
+<hr class="pattern dark">
 <button class="btn">Cancel</button>
 <button class="btn">Next</button>
-
 <!-- @import "partials/doc-end.kit" -->
