@@ -429,6 +429,30 @@
       "oAP" : "\/build\/index.html",
       "oF" : 3
     },
+    "\/source\/templates\/link-marketplace-1.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/link-marketplace-1.html",
+      "oF" : 2
+    },
+    "\/source\/templates\/link-marketplace-2.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/link-marketplace-2.html",
+      "oF" : 2
+    },
+    "\/source\/templates\/link-marketplace-3.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/link-marketplace-3.html",
+      "oF" : 2
+    },
     "\/source\/templates\/link-marketplace.kit" : {
       "cB" : 0,
       "ft" : 2048,
