@@ -1,0 +1,39 @@
+<!-- Modal Add Project START -->
+<div class="panel panel-modal" id="addProjectPanel">
+	<div class="panel-modal-inner shadow">
+		<div class="position-absolute top-0 end-0 p-3">
+			<button class="btn btn-close" data-close-panel="addProjectPanel">
+				<!-- @import "../../../node_modules/bootstrap-icons/icons/x.svg" -->
+			</button>
+		</div>
+		<h4>Create Project</h4>
+		<p class="small mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.</p>
+
+		<form>
+			<div class="row mb-3">
+				<label for="ProjectName" class="col-md-3 col-form-label">Name</label>
+				<div class="col-md-9"><input type="text" class="form-control" id="ProjectName" placeholder="Project X" required></div>
+			</div>
+			<div class="row mb-3">
+				<label for="ProjectURL" class="col-md-3 col-form-label">URL</label>
+				<div class="col-md-9"><input type="text" class="form-control" id="ProjectURL" placeholder="https://example.com" required></div>
+			</div>
+			<div class="row mb-3">
+				<label for="ProjectCountry" class="col-md-3 col-form-label">Country</label>
+				<div class="col-md-9">
+					<select name="selectProject" id="selectProject" class="form-select form-select-lg" required>
+						<!-- @import "select-country-options.kit" -->
+					</select>
+				</div>
+			</div>
+			<div class="d-grid d-md-block text-end">
+				<button type="submit" class="btn btn-lg btn-primary mt-2">
+					<span class="me-2"><!-- @import "../../../node_modules/bootstrap-icons/icons/clipboard-plus.svg" --></span>
+					Add Project
+				</button>
+			</div>
+		</form>
+	</div>
+	<div class="panel-overlay"></div>
+</div>
+<!-- Modal Add Project END -->

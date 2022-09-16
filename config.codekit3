@@ -493,6 +493,14 @@
       "oAP" : "\/build\/onboarding-3.html",
       "oF" : 2
     },
+    "\/source\/templates\/orders.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/orders.html",
+      "oF" : 2
+    },
     "\/source\/templates\/partials\/content.kit" : {
       "cB" : 0,
       "ft" : 2048,
@@ -548,6 +556,14 @@
       "oA" : 0,
       "oAP" : "\/build\/templates\/partials\/lp-start.html",
       "oF" : 1
+    },
+    "\/source\/templates\/partials\/modal-add-project.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/templates\/partials\/modal-add-project.html",
+      "oF" : 0
     },
     "\/source\/templates\/partials\/panels.kit" : {
       "cB" : 0,
