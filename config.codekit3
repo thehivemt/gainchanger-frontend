@@ -72,6 +72,14 @@
       "rFN" : 0,
       "uCM" : 0
     },
+    "\/source\/api\/orders.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/api\/orders.php",
+      "oF" : 0
+    },
     "\/source\/api\/results.php" : {
       "cB" : 0,
       "ft" : 8192,
@@ -265,6 +273,17 @@
       "mi" : 1,
       "oA" : 0,
       "oAP" : "\/build\/js\/marketplace-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/source\/js\/orders.js" : {
+      "bF" : 4,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/js\/orders-min.js",
       "oF" : 0,
       "sC" : 3,
       "tS" : 0
