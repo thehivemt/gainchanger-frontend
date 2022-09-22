@@ -1,0 +1,42 @@
+<!-- $title = Notifications-->
+<!-- $description = Notifications-->
+<!-- @import "partials/doc-start.kit" -->
+<!-- @import "partials/dashboard-start.kit" -->
+<h1 class="h4 mb-5">Notifications</h1>
+<div id="results"></div>
+
+<!-- @import "partials/dashboard-end.kit" -->
+
+<script>
+	const settings = {
+		pagination: true,
+		limit: 10,
+		requestURL: "https://demo.hive.com.mt/gainchanger/api/notifications.php",
+		results: {
+			columns: [
+				{
+					id: "Date",
+					name: "Date"
+				},
+				{
+					id: "Notification",
+					name: "Notification",
+					sort: false,
+				},
+				{
+					id: "Action",
+					name: "",
+					sort: false,
+					formatter: (cell, row) => {
+						const orderID = row.cells[0].data;
+						return `<button data-order-panel data-url='https://demo.hive.com.mt/gainchanger/api/order.php?orderID=${orderID}' class="btn btn-sm btn-primary">View</button>`;
+					},
+				},
+			],
+		},
+	};
+</script>
+
+<script src="js/grid-min.js"></script>
+
+<!-- @import "partials/doc-end.kit" -->

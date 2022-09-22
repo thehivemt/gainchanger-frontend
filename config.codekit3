@@ -72,6 +72,14 @@
       "rFN" : 0,
       "uCM" : 0
     },
+    "\/source\/api\/notifications.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/api\/notifications.php",
+      "oF" : 0
+    },
     "\/source\/api\/order.php" : {
       "cB" : 0,
       "ft" : 8192,
@@ -494,6 +502,14 @@
       "hM" : 0,
       "oA" : 0,
       "oAP" : "\/build\/lost-password.html",
+      "oF" : 2
+    },
+    "\/source\/templates\/notifications.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/notifications.html",
       "oF" : 2
     },
     "\/source\/templates\/onboarding-1.kit" : {
