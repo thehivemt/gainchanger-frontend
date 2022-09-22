@@ -72,6 +72,14 @@
       "rFN" : 0,
       "uCM" : 0
     },
+    "\/source\/api\/order.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/api\/order.php",
+      "oF" : 0
+    },
     "\/source\/api\/orders.php" : {
       "cB" : 0,
       "ft" : 8192,
@@ -266,6 +274,17 @@
       "sC" : 3,
       "tS" : 0
     },
+    "\/source\/js\/grid.js" : {
+      "bF" : 4,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/js\/grid-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
     "\/source\/js\/marketplace.js" : {
       "bF" : 4,
       "ft" : 64,
@@ -273,17 +292,6 @@
       "mi" : 1,
       "oA" : 0,
       "oAP" : "\/build\/js\/marketplace-min.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/source\/js\/orders.js" : {
-      "bF" : 4,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/js\/orders-min.js",
       "oF" : 0,
       "sC" : 3,
       "tS" : 0
@@ -598,6 +606,14 @@
       "hM" : 0,
       "oA" : 1,
       "oAP" : "\/build\/templates\/partials\/select-country-options.html",
+      "oF" : 0
+    },
+    "\/source\/templates\/partials\/spinner.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/templates\/partials\/spinner.html",
       "oF" : 0
     },
     "\/source\/templates\/register.kit" : {

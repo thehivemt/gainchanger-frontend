@@ -48,31 +48,103 @@ document.querySelectorAll(".verification-code input").forEach((input) => {
 	});
 });
 
-document.querySelectorAll("[data-open-panel]").forEach((el) => {
-	el.addEventListener(
-		"click",
-		(e) => {
-			e.preventDefault();
-			const id = e.currentTarget.dataset.openPanel;
-			if (id) {
-				document.body.classList.add(id + "--open");
-				document.getElementById(id).classList.add("active");
+const GainChanger = {
+	on(elementParent, eventName, elementSelector, handler) {
+		elementParent.addEventListener(
+			eventName,
+			function (e) {
+				// loop parent nodes from the target to the delegation node
+				for (
+					var target = e.target;
+					target && target != this;
+					target = target.parentNode
+				) {
+					if (target.matches(elementSelector)) {
+						handler.call(target, e);
+						break;
+					}
+				}
+			},
+			false
+		);
+	},
+	get(url, callback, errorHandler) {
+		var request = new XMLHttpRequest();
+		request.open("GET", url, true);
+		request.onload = function () {
+			if (this.status >= 200 && this.status < 400) {
+				callback(this.response);
+			} else if (errorHandler) {
+				errorHandler();
 			}
-		},
-		false
-	);
+		};
+		request.send();
+	},
+};
+
+GainChanger.on(document, "click", "[data-open-panel]", function (event) {
+	event.preventDefault();
+	const id = event.target.dataset.openPanel;
+	console.log(event);
+	if (id) {
+		document.body.classList.add(id + "--open");
+		document.getElementById(id).classList.add("active");
+	}
 });
 
-document.querySelectorAll("[data-close-panel]").forEach((el) => {
-	el.addEventListener(
-		"click",
-		(e) => {
-			const id = e.currentTarget.dataset.closePanel;
-			if (id) {
-				document.body.classList.remove(id + "--open");
-				document.getElementById(id).classList.remove("active");
-			}
-		},
-		false
-	);
+GainChanger.on(document, "click", "[data-close-panel]", function (event) {
+	event.preventDefault();
+	const id = event.target.dataset.closePanel;
+	if (id) {
+		document.body.classList.remove(id + "--open");
+		document.getElementById(id).classList.remove("active");
+	}
+});
+
+GainChanger.on(document, "click", "[data-order-panel]", function (event) {
+	event.preventDefault();
+	const url = event.target.dataset.url;
+	const orderPanel = document.getElementById("orderPanel");
+	const orderPanelEntries = document.getElementById("orderPanelEntries");
+
+	orderPanelEntries.innerHTML = "";
+	orderPanel.classList.remove("loaded");
+	orderPanel.classList.add("active");
+
+	document.body.classList.remove("orderPanel--open");
+
+	GainChanger.get(url, (r) => {
+		const data = JSON.parse(r);
+		if (data.entries) {
+			const html = data.entries
+				.map((i) => {
+					let html = `<div class="order-notes-entry">
+					<div class="divider-text"><span>${i.date}</span></div>
+					<div class="d-flex align-items-center mb-2">
+						<div class="avatar me-3"><img src="${i.avatar}" alt=""></div>
+						<span class="username">${i.username}</span>
+					</div>
+					<div class="small">${i.comment}</div>
+					`;
+
+					if (i.filename) {
+						html += `<div class="mt-3"><button class="btn btn-sm btn-outline-dark d-flex align-items-center"><span class="me-2 icon-box-arrow-down"></span> ${i.filename}</button></div>`;
+					}
+
+					html += `</div>`;
+
+					return html;
+				})
+				.join("")
+				.replace(/^\s+|\s+$/gm, "");
+
+			document.getElementById("orderPanelTitle").innerHTML = data.title;
+			document.getElementById("orderPanelStatus").innerHTML = data.status;
+			orderPanelEntries.innerHTML = html;
+
+			setTimeout(() => {
+				orderPanel.classList.add("loaded");
+			}, 606);
+		}
+	});
 });

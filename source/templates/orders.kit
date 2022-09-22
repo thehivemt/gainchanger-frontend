@@ -1,9 +1,126 @@
-<!-- $title = Link Marketplace - Step 3-->
-<!-- $description = Link Marketplace-->
+<!-- $title = Orders-->
+<!-- $description = Orders-->
 <!-- @import "partials/doc-start.kit" -->
 <!-- @import "partials/dashboard-start.kit" -->
+<h1 class="h4 mb-5">Orders</h1>
+<div id="results"></div>
 
-<h1 class="h4">Orders</h1>
+<div class="panel panel-modal panel-order" id="orderPanel">
+	
+	<div class="panel-modal-inner shadow">
+		
+		<div class="position-absolute top-0 end-0 p-3">
+			<button class="btn btn-close" data-close-panel="orderPanel"></button>
+		</div>
+
+		<!-- @import "partials/spinner.kit" -->
+
+		<div class="panel-modal-content">
+
+			<div class="d-flex mt-4 justify-content-between">
+				<div><h4 id="orderPanelTitle"></h4></div>
+				<div id="orderPanelStatus"></div>
+			</div>
+
+			<div id="orderPanelEntries"></div>
+			
+			<div class="border-top my-4"></div>
+
+			<form action="">
+				
+				<div class="p-3 bg-light rounded-3 mb-3">
+					<div class="row">
+						<div class="col">
+							<select class="form-select" id="OrderStatus">
+								<option value="">Order Status...</option>
+								<option value="">Request Changes</option>
+								<option value="">Option</option>
+								<option value="">Option</option>
+							</select>
+						</div>
+						<div class="col-sm-auto d-block">
+							<button class="btn btn-sm btn-dark d-flex align-items-center">
+								<span class="me-2 fs-5"><!-- @import "../../node_modules/bootstrap-icons/icons/box-arrow-down.svg" --></span>
+								Download Latest
+							</button>
+						</div>
+					</div>
+				</div>
+				
+				<textarea name="" id="" rows="3" class="form-control" placeholder="This article requires changes..."></textarea>
+				
+				<div class="row justify-content-between mt-3">
+					<div class="col-auto">
+						<a href="link-marketplace.html" class="btn btn-outline-dark">
+							<span class="me-2 fs-5"><!-- @import "../../node_modules/bootstrap-icons/icons/cloud-upload.svg" --></span>
+							Upload file
+						</a>
+					</div>
+					<div class="col-auto">
+						<button type="submit" class="btn btn-primary">
+						Submit
+						<span class="ms-2 fs-5"><!-- @import "../../node_modules/bootstrap-icons/icons/arrow-right.svg" --></span>
+						</button>
+					</div>
+				</div>
+
+			</form>
+
+		</div>
+
+	</div>
+
+	<div class="panel-overlay"></div>
+
+</div>
 
 <!-- @import "partials/dashboard-end.kit" -->
+
+<script>
+	const settings = {
+		pagination: true,
+		limit: 10,
+		requestURL: "https://demo.hive.com.mt/gainchanger/api/orders.php",
+		results: {
+			columns: [
+				{
+					id: "OrderID",
+					name: "Order ID",
+					tooltip:
+						"Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+				},
+				{
+					id: "DomainName",
+					name: "Domain Name",
+					tooltip:
+						"Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+				},
+				{
+					id: "Project",
+					name: "Project",
+					tooltip:
+						"Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+				},
+				{
+					id: "Status",
+					name: "Status",
+					tooltip:
+						"Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+				},
+				{
+					id: "Action",
+					name: "",
+					sort: false,
+					formatter: (cell, row) => {
+						const orderID = row.cells[0].data;
+						return `<button data-order-panel data-url='https://demo.hive.com.mt/gainchanger/api/order.php?orderID=${orderID}' class="btn btn-sm btn-primary">View Details</button>`;
+					},
+				},
+			],
+		},
+	};
+</script>
+
+<script src="js/grid-min.js"></script>
+
 <!-- @import "partials/doc-end.kit" -->

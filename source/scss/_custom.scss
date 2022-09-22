@@ -5,13 +5,13 @@ body {
 
 .btn-primary {
 	color: $white;
-	&:hover{
+	&:hover {
 		color: $white;
 	}
 }
 
-.btn-white{
-	@include button-variant(#FFF, #FFF);
+.btn-white {
+	@include button-variant(#fff, #fff);
 }
 
 .btn-close {
@@ -343,7 +343,6 @@ body.dashboardSidebar--open {
 }
 
 .btn-group-contact {
-	
 	.btn {
 		padding-top: 1.2rem;
 		padding-bottom: 1.2rem;
@@ -352,9 +351,7 @@ body.dashboardSidebar--open {
 			margin-left: 1px !important;
 		}
 
-		@include button-variant(#357C6C, #357C6C, #FFF, $primary, $primary, #FFF);
-
-		
+		@include button-variant(#357c6c, #357c6c, #fff, $primary, $primary, #fff);
 	}
 
 	.btn:hover {
@@ -363,5 +360,63 @@ body.dashboardSidebar--open {
 }
 
 .custom-tooltip {
-  --bs-tooltip-bg: var(--bs-primary);
+	--bs-tooltip-bg: var(--bs-primary);
 }
+
+[data-open-panel],
+[data-close-panel],
+[data-ajax-panel] {
+	> * {
+		pointer-events: none;
+	}
+}
+
+.avatar {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	overflow: hidden;
+	img {
+		width: 100%;
+		object-fit: cover;
+	}
+}
+
+.spinner{
+	margin:20px auto;
+	svg * {fill: $primary;}
+}
+
+.divider-text{
+	text-align: center;
+	font-size: 0.7rem;
+	margin:1rem 0;
+	display: flex;
+	align-items: center;
+	text-transform: uppercase;
+	
+	span{
+		padding:0 1rem;
+		line-height: 1;
+	}
+
+	&:before,
+	&:after{
+		content: "";
+		height: 1px;
+		background:$border-color;
+		flex:1;
+	}
+}
+
+
+
+.icon-box-arrow-down{
+	display: inline-block;
+	width:16px;
+	height: 16px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' class='bi bi-box-arrow-down' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M3.5 10a.5.5 0 0 1-.5-.5v-8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 0 0 1h2A1.5 1.5 0 0 0 14 9.5v-8A1.5 1.5 0 0 0 12.5 0h-9A1.5 1.5 0 0 0 2 1.5v8A1.5 1.5 0 0 0 3.5 11h2a.5.5 0 0 0 0-1h-2z'/%3E%3Cpath fill-rule='evenodd' d='M7.646 15.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 14.293V5.5a.5.5 0 0 0-1 0v8.793l-2.146-2.147a.5.5 0 0 0-.708.708l3 3z'/%3E%3C/svg%3E");
+}
+
+
+
