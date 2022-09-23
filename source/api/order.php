@@ -1,6 +1,6 @@
 <?php
 
-$orderID = $_GET['orderID'];
+$id = $_GET['id'];
 $limit = rand(2, 7);
 $comments = [
 	'Order Submitted',
@@ -27,7 +27,7 @@ for ($i = 0; $i < $limit; $i++) {
 
 $respose = [
 	"title" => "Order {$orderID}",
-	"status" => "Pending User Approval",
+	"status" => "amber:Pending User Approval",
 	"entries" => $entries,
 ];
 

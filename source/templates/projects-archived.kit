@@ -1,0 +1,61 @@
+<!-- $title = Projects-->
+<!-- $description = Projects-->
+<!-- @import "partials/doc-start.kit" -->
+<!-- @import "partials/dashboard-start.kit" -->
+<h1 class="h4 mb-5">Projects</h1>
+
+<div class="dashboard-tabs">
+	<div class="nav nav-tabs" id="nav-tab" role="tablist">
+		<a href="projects-active.html" class="nav-link fs-5">Active Projects</a>
+		<a class="nav-link fs-5 active">Archived Projects</a>
+	</div>
+	<div class="card">
+		<div class="card-body">
+			<div id="results"></div>
+		</div>
+	</div>
+</div>
+
+<!-- @import "partials/dashboard-end.kit" -->
+
+<script>
+	const settings = {
+		pagination: true,
+		limit: 10,
+		requestURL: "https://demo.hive.com.mt/gainchanger/api/projects.php",
+		results: {
+			columns: [
+				{
+					id: "ID",
+					name: "ID",
+					hidden: true
+				},
+				{
+					id: "Name",
+					name: "Name"
+				},
+				{
+					id: "Country",
+					name: "Country",
+				},
+				{
+					id: "URL",
+					name: "URL",
+				},
+				{
+					id: "Action",
+					name: "",
+					sort: false,
+					formatter: (cell, row) => {
+						const orderID = row.cells[0].data;
+						return `<button data-order-panel data-url='https://demo.hive.com.mt/gainchanger/api/order.php?orderID=${orderID}' class="btn btn-sm btn-primary">Restore</button>`;
+					},
+				},
+			],
+		},
+	};
+</script>
+
+<script src="js/grid-min.js"></script>
+
+<!-- @import "partials/doc-end.kit" -->

@@ -72,6 +72,14 @@
       "rFN" : 0,
       "uCM" : 0
     },
+    "\/source\/api\/notification.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/api\/notification.php",
+      "oF" : 0
+    },
     "\/source\/api\/notifications.php" : {
       "cB" : 0,
       "ft" : 8192,
@@ -94,6 +102,14 @@
       "hM" : 0,
       "oA" : 0,
       "oAP" : "\/build\/api\/orders.php",
+      "oF" : 0
+    },
+    "\/source\/api\/projects.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/api\/projects.php",
       "oF" : 0
     },
     "\/source\/api\/results.php" : {
@@ -616,6 +632,14 @@
       "oAP" : "\/build\/templates\/partials\/panels.html",
       "oF" : 0
     },
+    "\/source\/templates\/partials\/projects-tabs.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/templates\/partials\/projects-tabs.html",
+      "oF" : 0
+    },
     "\/source\/templates\/partials\/select-country-options.kit" : {
       "cB" : 0,
       "ft" : 2048,
@@ -631,6 +655,30 @@
       "oA" : 1,
       "oAP" : "\/build\/templates\/partials\/spinner.html",
       "oF" : 0
+    },
+    "\/source\/templates\/projects-active.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/projects-active.html",
+      "oF" : 2
+    },
+    "\/source\/templates\/projects-archived.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/projects-archived.html",
+      "oF" : 2
+    },
+    "\/source\/templates\/projects-none.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/projects-none.html",
+      "oF" : 2
     },
     "\/source\/templates\/register.kit" : {
       "cB" : 0,

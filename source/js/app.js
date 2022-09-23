@@ -85,7 +85,6 @@ const GainChanger = {
 GainChanger.on(document, "click", "[data-open-panel]", function (event) {
 	event.preventDefault();
 	const id = event.target.dataset.openPanel;
-	console.log(event);
 	if (id) {
 		document.body.classList.add(id + "--open");
 		document.getElementById(id).classList.add("active");
@@ -139,12 +138,44 @@ GainChanger.on(document, "click", "[data-order-panel]", function (event) {
 				.replace(/^\s+|\s+$/gm, "");
 
 			document.getElementById("orderPanelTitle").innerHTML = data.title;
-			document.getElementById("orderPanelStatus").innerHTML = data.status;
+			const status = data.status.split(':');
+			document.getElementById("orderPanelStatus").innerHTML = `<span class="status ${status[0]}">${status[1]}</span>`;
 			orderPanelEntries.innerHTML = html;
 
 			setTimeout(() => {
 				orderPanel.classList.add("loaded");
-			}, 606);
+			}, 909);
 		}
+	});
+});
+
+GainChanger.on(document, "click", "[data-ajax-panel]", function (event) {
+	event.preventDefault();
+	const url = event.target.dataset.url;
+	let ajaxPanel = document.getElementById("ajaxPanel");
+
+	if (!ajaxPanel) {
+		ajaxPanel = document.createElement("div");
+		ajaxPanel.setAttribute("id", "ajaxPanel");
+		ajaxPanel.setAttribute("class", "panel panel-modal");
+		ajaxPanel.innerHTML = `<div class="panel-modal-inner shadow">
+		<div class="position-absolute top-0 end-0 p-3"><button class="btn btn-close" data-close-panel="ajaxPanel"></button></div>
+		<div class="panel-modal-content" id="ajaxPanelContent"></div>
+		</div>
+		<div class="panel-overlay"></div>`;
+		document.body.appendChild(ajaxPanel);
+	}
+
+	const ajaxPanelContent = document.getElementById("ajaxPanelContent");
+	ajaxPanelContent.innerHTML = "";
+	ajaxPanel.classList.remove("loaded");
+	ajaxPanel.classList.add("active");
+
+	document.body.classList.remove("ajaxPanel--open");
+
+	GainChanger.get(url, (r) => {
+		const data = JSON.parse(r);
+		ajaxPanelContent.innerHTML = `<h4>${data.Title}</h4><p class="small">${data.Date}</p>${data.Content}`;
+		ajaxPanel.classList.remove("loaded");
 	});
 });

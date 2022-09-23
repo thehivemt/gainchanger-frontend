@@ -2,7 +2,7 @@
 
 $count = 50;
 $limit = empty($_REQUEST['limit']) ? 10 : $_REQUEST['limit'];
-$offset = empty($_REQUEST['offset']) ? 10 : $_REQUEST['offset'];
+$offset = empty($_REQUEST['offset']) ? 0 : $_REQUEST['offset'];
 
 $domains = [
 	"psu.edu",
@@ -67,7 +67,8 @@ for ($i = 0; $i < $limit; $i++) {
 
 	$results[] = [
 		"ID" => $id,
-		"Notification" => "Article on domain {$domain} has been published",
+		"Title" => "Article on domain {$domain} has been published",
+		"Content" => "asdasdasdasd",
 		"Date" => date("d/m/y", strtotime("Today - {$id} days"))
 	];
 }

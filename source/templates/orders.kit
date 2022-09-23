@@ -104,6 +104,10 @@
 				{
 					id: "Status",
 					name: "Status",
+					formatter:  (cell, row) => {
+						const status = cell.split(':');
+						return `<span class="status ${status[0]}">${status[1]}</span>`;
+					},
 					tooltip:
 						"Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				},
@@ -112,8 +116,8 @@
 					name: "",
 					sort: false,
 					formatter: (cell, row) => {
-						const orderID = row.cells[0].data;
-						return `<button data-order-panel data-url='https://demo.hive.com.mt/gainchanger/api/order.php?orderID=${orderID}' class="btn btn-sm btn-primary">View Details</button>`;
+						const id = row.cells[0].data;
+						return `<button data-order-panel data-url='https://demo.hive.com.mt/gainchanger/api/order.php?id=${id}' class="btn btn-sm btn-primary">View Details</button>`;
 					},
 				},
 			],

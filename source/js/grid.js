@@ -15,7 +15,7 @@ function parseColumns() {
 		if (typeof i === "object") {
 			i.id = "id" in i ? i.id : i.name.replace(/[^a-zA-Z0-9]+/g, "");
 			i.title = i.name;
-			i.sort = "sort" in i ? i.sort : true;
+			i.sort = "sort" in i ? i.sort : {enabled: true};
 			return i;
 		} else {
 			return i;
@@ -28,25 +28,19 @@ function gridColumns() {
 
 	const columns = parseColumns().map((i) => {
 		if (typeof i === "object") {
-			let formatter = null;
 
-			if ("formatter" in i && typeof i.formatter === "function") {
-				formatter = (cell, row) => html(i.formatter(cell, row));
-			}
-
-			const obj = {
+			const obj = Object.assign({}, {
 				id: i.id,
-				formatter,
 				name:
 					"tooltip" in i
 						? html(
 								`${i.name} <span class="ms-2 text-light" data-bs-toggle="tooltip" data-bs-title="${i.tooltip}">${toolTipIcon}</span>`
 						  )
 						: i.name,
-			};
+			}, i);
 
-			if (i.sort == false) {
-				obj.sort = false;
+			if ("formatter" in i && typeof i.formatter === "function") {
+				obj.formatter = (cell, row) => html(i.formatter(cell, row));
 			}
 
 			return obj;

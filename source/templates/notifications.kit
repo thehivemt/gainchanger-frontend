@@ -15,21 +15,32 @@
 		results: {
 			columns: [
 				{
+					id: "ID",
+					name: "ID",
+					hidden: true
+				},
+				{
 					id: "Date",
 					name: "Date"
 				},
 				{
-					id: "Notification",
-					name: "Notification",
+					id: "Title",
+					name: "Title",
 					sort: false,
+				},
+				{
+					id: "Content",
+					name: "Content",
+					sort: false,
+					hidden: true
 				},
 				{
 					id: "Action",
 					name: "",
 					sort: false,
 					formatter: (cell, row) => {
-						const orderID = row.cells[0].data;
-						return `<button data-order-panel data-url='https://demo.hive.com.mt/gainchanger/api/order.php?orderID=${orderID}' class="btn btn-sm btn-primary">View</button>`;
+						const id = row.cells[0].data;
+						return `<button data-ajax-panel data-url='https://demo.hive.com.mt/gainchanger/api/notification.php?id=${id}' class="btn btn-sm btn-primary">View</button>`;
 					},
 				},
 			],

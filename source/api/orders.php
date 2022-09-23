@@ -2,12 +2,12 @@
 
 $count = 50;
 $limit = empty($_REQUEST['limit']) ? 10 : $_REQUEST['limit'];
-$offset = empty($_REQUEST['offset']) ? 10 : $_REQUEST['offset'];
+$offset = empty($_REQUEST['offset']) ? 0 : $_REQUEST['offset'];
 
 $statuses = [
-	"Published",
-	"Action Required",
-	"Cancelled",
+	"green" => "green:Published",
+	"amber" => "amber:Action Required",
+	"red" => "red:Cancelled",
 ];
 
 $projects = [
@@ -71,18 +71,22 @@ $domains = [
 	"bbb.org",
 ];
 
-
 $results = [];
 
 for ($i = 0; $i < $limit; $i++) {
 
 	$id = $offset + $i + 1;
 
+	$k = rand(0, count($statuses)-1);
+	$s = array_values($statuses);
+	$c = array_keys($statuses);
+
 	$results[] = [
 		"OrderID" => $id,
 		"DomainName" => array_rand(array_flip($domains), 1),
 		"Project" => array_rand(array_flip($projects), 1),
-		"Status" => array_rand(array_flip($statuses), 1),
+		"Status" => $s[$k],
+		"color" => $c[$k]
 	];
 }
 

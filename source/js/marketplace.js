@@ -157,7 +157,6 @@ function getFormData() {
 function parseData(data) {
 	const properties = Object.fromEntries(gridColumns().map((k) => [k.id, ""]));
 	return data.map((r) => {
-		console.log(r);
 		return Object.assign({}, properties, r);
 	});
 }
