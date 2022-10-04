@@ -154,29 +154,30 @@ GainChanger.on(document, "click", "[data-order-modal]", function (event) {
 GainChanger.on(document, "click", "[data-ajax-panel]", function (event) {
 	event.preventDefault();
 	const url = event.target.dataset.url;
+	const title = event.target.dataset.modalTitle || "";
 	let ajaxPanel = document.getElementById("ajaxPanel");
 
 	if (!ajaxPanel) {
 		ajaxPanel = document.createElement("div");
 		ajaxPanel.setAttribute("id", "ajaxPanel");
-		ajaxPanel.setAttribute("class", "panel panel-modal");
-		ajaxPanel.innerHTML = `<div class="panel-modal-inner shadow">
-		<div class="position-absolute top-0 end-0 p-3"><button class="btn btn-close" data-close-panel="ajaxPanel"></button></div>
-		<div class="panel-modal-content" id="ajaxPanelContent"></div>
-		</div>
-		<div class="panel-overlay"></div>`;
+		ajaxPanel.setAttribute("class", "modal fade");
+		ajaxPanel.setAttribute("tabindex", "-1");
+		ajaxPanel.innerHTML = `<div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="ajaxPanelTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div id="ajaxPanelContent" class="modal-body"></div></div></div>`;
 		document.body.appendChild(ajaxPanel);
 	}
 
-	const ajaxPanelContent = document.getElementById("ajaxPanelContent");
-	ajaxPanelContent.innerHTML = "";
-	ajaxPanel.classList.remove("loaded");
-	ajaxPanel.classList.add("active");
+	const bootstrapModal = new Modal(ajaxPanel);
+	bootstrapModal.show();
 
-	document.body.classList.remove("ajaxPanel--open");
+	const ajaxPanelContent = document.getElementById("ajaxPanelContent");
+	const ajaxPanelTitle = document.getElementById("ajaxPanelTitle");
+	ajaxPanelContent.innerHTML = "";
+	ajaxPanelTitle.innerHTML = "";
+	ajaxPanel.classList.remove("loaded");
 
 	GainChanger.get(url, (r) => {
 		const data = JSON.parse(r);
+		ajaxPanelTitle.innerHTML = title;
 		ajaxPanelContent.innerHTML = `<h4>${data.Title}</h4><p class="small">${data.Date}</p>${data.Content}`;
 		ajaxPanel.classList.remove("loaded");
 	});
