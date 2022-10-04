@@ -1,6 +1,6 @@
 <?php
 
-$id = $_GET['id'];
+$id = str_pad($_GET['id'],4,'0',STR_PAD_LEFT);
 $limit = rand(2, 7);
 $comments = [
 	'Order Submitted',

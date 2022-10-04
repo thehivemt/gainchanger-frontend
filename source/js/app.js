@@ -151,34 +151,34 @@ GainChanger.on(document, "click", "[data-order-modal]", function (event) {
 	});
 });
 
-GainChanger.on(document, "click", "[data-ajax-panel]", function (event) {
+GainChanger.on(document, "click", "[data-ajax-modal]", function (event) {
 	event.preventDefault();
 	const url = event.target.dataset.url;
 	const title = event.target.dataset.modalTitle || "";
-	let ajaxPanel = document.getElementById("ajaxPanel");
+	let ajaxModal = document.getElementById("ajaxModal");
 
-	if (!ajaxPanel) {
-		ajaxPanel = document.createElement("div");
-		ajaxPanel.setAttribute("id", "ajaxPanel");
-		ajaxPanel.setAttribute("class", "modal fade");
-		ajaxPanel.setAttribute("tabindex", "-1");
-		ajaxPanel.innerHTML = `<div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="ajaxPanelTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div id="ajaxPanelContent" class="modal-body"></div></div></div>`;
-		document.body.appendChild(ajaxPanel);
+	if (!ajaxModal) {
+		ajaxModal = document.createElement("div");
+		ajaxModal.setAttribute("id", "ajaxModal");
+		ajaxModal.setAttribute("class", "modal fade");
+		ajaxModal.setAttribute("tabindex", "-1");
+		ajaxModal.innerHTML = `<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="ajaxModalTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div id="ajaxModalContent" class="modal-body"></div></div></div>`;
+		document.body.appendChild(ajaxModal);
 	}
 
-	const bootstrapModal = new Modal(ajaxPanel);
+	const bootstrapModal = new Modal(ajaxModal);
 	bootstrapModal.show();
 
-	const ajaxPanelContent = document.getElementById("ajaxPanelContent");
-	const ajaxPanelTitle = document.getElementById("ajaxPanelTitle");
-	ajaxPanelContent.innerHTML = "";
-	ajaxPanelTitle.innerHTML = "";
-	ajaxPanel.classList.remove("loaded");
+	const ajaxModalContent = document.getElementById("ajaxModalContent");
+	const ajaxModalTitle = document.getElementById("ajaxModalTitle");
+	ajaxModalContent.innerHTML = "";
+	ajaxModalTitle.innerHTML = "";
+	ajaxModal.classList.remove("loaded");
 
 	GainChanger.get(url, (r) => {
 		const data = JSON.parse(r);
-		ajaxPanelTitle.innerHTML = title;
-		ajaxPanelContent.innerHTML = `<h4>${data.Title}</h4><p class="small">${data.Date}</p>${data.Content}`;
-		ajaxPanel.classList.remove("loaded");
+		ajaxModalTitle.innerHTML = title;
+		ajaxModalContent.innerHTML = `<h4>${data.Title}</h4><p class="small">${data.Date}</p>${data.Content}`;
+		ajaxModal.classList.remove("loaded");
 	});
 });

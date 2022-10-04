@@ -82,7 +82,7 @@ for ($i = 0; $i < $limit; $i++) {
 	$c = array_keys($statuses);
 
 	$results[] = [
-		"OrderID" => $id,
+		"OrderID" => str_pad($id,4,'0',STR_PAD_LEFT),
 		"DomainName" => array_rand(array_flip($domains), 1),
 		"Project" => array_rand(array_flip($projects), 1),
 		"Status" => $s[$k],
