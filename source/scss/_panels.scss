@@ -101,21 +101,6 @@
 	}
 }
 
-.panel-order{
-	.panel-modal-content{
-		display: none;
-	}
-
-	&.loaded{
-		.panel-modal-content{
-			display: block;
-		}
-		.spinner{
-			display: none;;
-		}
-	}
-}
-
 .panel-overlay {
 	top: 0;
 	right: 0;
@@ -127,4 +112,12 @@
 	@include media-breakpoint-up(md) {
 		@include transition(opacity 0.303s ease-in-out);
 	}
+}
+
+
+
+.modal.loaded{
+	.spinner{
+			display: none;;
+		}
 }

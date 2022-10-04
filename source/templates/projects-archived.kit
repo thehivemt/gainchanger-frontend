@@ -48,7 +48,7 @@
 					sort: false,
 					formatter: (cell, row) => {
 						const orderID = row.cells[0].data;
-						return `<button data-order-panel data-url='https://demo.hive.com.mt/gainchanger/api/order.php?orderID=${orderID}' class="btn btn-sm btn-primary">Restore</button>`;
+						return `<a href='#' class="btn btn-sm btn-primary">Restore</a>`;
 					},
 				},
 			],

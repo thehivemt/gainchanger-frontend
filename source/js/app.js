@@ -1,3 +1,4 @@
+/* global bootstrap */
 // core version + lazy
 import Swiper, { EffectFade, Autoplay } from "swiper";
 import * as Popper from "@popperjs/core";
@@ -5,6 +6,8 @@ import "bootstrap/js/dist/dropdown.js";
 import "bootstrap/js/dist/tab.js";
 import "bootstrap/js/dist/collapse.js";
 import "bootstrap/js/dist/button.js";
+import Modal from "bootstrap/js/dist/modal.js";
+
 // import Tooltip from "bootstrap/js/dist/tooltip.js";
 
 new Swiper(".swiper", {
@@ -100,17 +103,15 @@ GainChanger.on(document, "click", "[data-close-panel]", function (event) {
 	}
 });
 
-GainChanger.on(document, "click", "[data-order-panel]", function (event) {
+GainChanger.on(document, "click", "[data-order-modal]", function (event) {
 	event.preventDefault();
 	const url = event.target.dataset.url;
-	const orderPanel = document.getElementById("orderPanel");
-	const orderPanelEntries = document.getElementById("orderPanelEntries");
+	const orderModal = document.getElementById("orderModal");
+	const orderModalEntries = document.getElementById("orderModalEntries");
+	const bootstrapModal = new Modal(orderModal);
 
-	orderPanelEntries.innerHTML = "";
-	orderPanel.classList.remove("loaded");
-	orderPanel.classList.add("active");
-
-	document.body.classList.remove("orderPanel--open");
+	orderModalEntries.innerHTML = '';
+	bootstrapModal.show();
 
 	GainChanger.get(url, (r) => {
 		const data = JSON.parse(r);
@@ -137,14 +138,15 @@ GainChanger.on(document, "click", "[data-order-panel]", function (event) {
 				.join("")
 				.replace(/^\s+|\s+$/gm, "");
 
-			document.getElementById("orderPanelTitle").innerHTML = data.title;
-			const status = data.status.split(':');
-			document.getElementById("orderPanelStatus").innerHTML = `<span class="status ${status[0]}">${status[1]}</span>`;
-			orderPanelEntries.innerHTML = html;
+			const status = data.status.split(":");
 
-			setTimeout(() => {
-				orderPanel.classList.add("loaded");
-			}, 909);
+			orderModal.classList.add('loaded');
+
+			document.getElementById("orderModalTitle").innerHTML = data.title;
+			document.getElementById(
+				"orderModalStatus"
+			).innerHTML = `<span class="status ${status[0]}">${status[1]}</span>`;
+			orderModalEntries.innerHTML = html;
 		}
 	});
 });
