@@ -20,45 +20,42 @@
       <div class="modal-body">
       	<!-- @import "partials/spinner.kit" -->
         <div id="orderModalEntries"></div>
-        <div class="border-top my-4"></div>
-        <form action="">
-          <div class="p-3 bg-light rounded-3 mb-3">
-            <div class="row">
-              <div class="col">
-                <select class="form-select" id="OrderStatus">
-                  <option value="">Order Status...</option>
-                  <option value="">Request Changes</option>
-                  <option value="">Option</option>
-                  <option value="">Option</option>
-                </select>
-              </div>
-              <div class="col-sm-auto d-grid mt-2 mt-sm-0">
-                <button class="btn btn-sm btn-dark d-flex align-items-center">
-                  <span class="me-2 fs-5">
-                    <!-- @import "../../node_modules/bootstrap-icons/icons/box-arrow-down.svg" -->
-                  </span> Download Latest </button>
-              </div>
-            </div>
-          </div>
-          <textarea name="" id="" rows="3" class="form-control" placeholder="This article requires changes..."></textarea>
-          <div class="row justify-content-between mt-3">
-            <div class="col-auto">
-				<a href="link-marketplace.html" class="btn btn-outline-dark">
-	                <span class="me-2 fs-5">
-	                  <!-- @import "../../node_modules/bootstrap-icons/icons/cloud-upload.svg" -->
-	                </span>
-					Upload file
-				</a>
-            </div>
-            <div class="col-auto">
-              <button type="submit" class="btn btn-primary">
-              	Submit
-              	<span class="ms-2 fs-5"><!-- @import "../../node_modules/bootstrap-icons/icons/arrow-right.svg" --></span>
-              </button>
-            </div>
-          </div>
-        </form>
       </div>
+       <div class="modal-footer bg-light">
+			<form action="" class="w-100">
+					<div class="row mb-2">
+				    <div class="col">
+				      <select class="form-select" id="OrderStatus">
+				        <option value="">Order Status...</option>
+				        <option value="">Request Changes</option>
+				        <option value="">Option</option>
+				        <option value="">Option</option>
+				      </select>
+				    </div>
+				    <div class="col-sm-auto d-grid mt-2 mt-sm-0">
+				      <button class="btn btn-sm btn-dark d-flex align-items-center">
+				        <span class="me-2 fs-5">
+				          <!-- @import "../../node_modules/bootstrap-icons/icons/box-arrow-down.svg" -->
+				        </span> Download Latest </button>
+				    </div>
+				  </div>
+				<textarea name="" id="" rows="2" class="form-control" placeholder="This article requires changes..."></textarea>
+				<div class="row justify-content-between mt-3">
+				  <div class="col-auto">
+						<a href="#" class="btn btn-outline-dark">
+							<span class="me-2 fs-5"><!-- @import "../../node_modules/bootstrap-icons/icons/cloud-upload.svg" --></span>
+							Upload file
+						</a>
+				  </div>
+				  <div class="col-auto">
+				    <button type="submit" class="btn btn-primary">
+				    	Submit
+				    	<span class="ms-2 fs-5"><!-- @import "../../node_modules/bootstrap-icons/icons/arrow-right.svg" --></span>
+				    </button>
+				  </div>
+				</div>
+			</form>
+       </div>
     </div>
   </div>
 </div>

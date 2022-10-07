@@ -4,7 +4,7 @@ import Swiper, { EffectFade, Autoplay } from "swiper";
 import * as Popper from "@popperjs/core";
 import "bootstrap/js/dist/dropdown.js";
 import "bootstrap/js/dist/tab.js";
-import "bootstrap/js/dist/collapse.js";
+import Collapse from "bootstrap/js/dist/collapse.js";
 import "bootstrap/js/dist/button.js";
 import Modal from "bootstrap/js/dist/modal.js";
 
@@ -182,3 +182,5 @@ GainChanger.on(document, "click", "[data-ajax-modal]", function (event) {
 		ajaxModal.classList.remove("loaded");
 	});
 });
+
+export default {GainChanger, Collapse}

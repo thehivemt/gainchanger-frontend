@@ -72,7 +72,7 @@
 		width: 100vw;
 		height: 100vh;
 		overflow-y: auto;
-		max-width: 600px;
+		max-width: $modal-md;
 		opacity: 1;
 
 		@include media-breakpoint-up(sm) {
@@ -84,6 +84,18 @@
 			height: auto;
 			border-radius: 10px;
 			@include transition(all 0.303s ease-in-out);
+		}
+	}
+
+	&-sm{
+		.panel-modal-inner{
+			max-width: $modal-sm;
+		}
+	}
+
+	&-lg{
+		.panel-modal-inner{
+			max-width: $modal-lg;
 		}
 	}
 

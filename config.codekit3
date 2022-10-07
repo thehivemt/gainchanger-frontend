@@ -72,6 +72,14 @@
       "rFN" : 0,
       "uCM" : 0
     },
+    "\/source\/api\/link-cost-estimator.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/api\/link-cost-estimator.php",
+      "oF" : 0
+    },
     "\/source\/api\/notification.php" : {
       "cB" : 0,
       "ft" : 8192,
@@ -296,7 +304,7 @@
       "oAP" : "\/build\/js\/app-min.js",
       "oF" : 0,
       "sC" : 3,
-      "tS" : 0
+      "tS" : 1
     },
     "\/source\/js\/grid.js" : {
       "bF" : 4,
@@ -306,6 +314,17 @@
       "oA" : 0,
       "oAP" : "\/build\/js\/grid-min.js",
       "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/source\/js\/link-cost-estimator.js" : {
+      "bF" : 4,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/js\/link-cost-estimator-min.js",
+      "oF" : 2,
       "sC" : 3,
       "tS" : 0
     },
@@ -479,6 +498,14 @@
       "oA" : 0,
       "oAP" : "\/build\/index.html",
       "oF" : 3
+    },
+    "\/source\/templates\/link-cost-estimator.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/link-cost-estimator.html",
+      "oF" : 2
     },
     "\/source\/templates\/link-marketplace-1.kit" : {
       "cB" : 0,
@@ -751,7 +778,7 @@
     "babelExcludeString" : "\/\\\/node_modules\\\/\/, \/\\\/core-js\\\/\/, \/\\\/bower_components\\\/\/",
     "babelInsertModuleIDs" : 0,
     "babelModuleID" : "",
-    "babelNoComments" : 0,
+    "babelNoComments" : 1,
     "babelPlugins" : {
       "arrow-functions" : {
         "active" : 0
@@ -2283,7 +2310,7 @@
 
     ],
     "rollupReplacementEntries" : [
-      "process.env.NODE_ENV:::$NODE_ENV",
+      "'process.env.NODE_ENV':::$NODE_ENV",
       "ENVIRONMENT:::$NODE_ENV"
     ],
     "rollupTreeshakingEnabled" : 1,
