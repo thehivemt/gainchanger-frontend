@@ -1,3 +1,5 @@
+/*global api_url*/
+
 import Collapse from "bootstrap/js/dist/collapse.js";
 
 const GainChanger = {
@@ -65,34 +67,6 @@ document.getElementById("domainRating").addEventListener("input", (event) => {
 	event.preventDefault();
 });
 
-const trafficValue = (v) => {
-		v = v.replace(/[^\d.]+/g, "");
-		const k = v < 1000;
-		const n = k ? v : 1;
-		const u = k ? "K" : "M+";
-		return `${n}${u}`;
-	},
-	trafficRange = document.getElementById("trafficRange"),
-	trafficInput = document.getElementById("trafficInput");
-
-trafficInput.addEventListener("focusin", (event) => {
-	event.target.value = "";
-	event.preventDefault();
-});
-
-trafficInput.addEventListener("focusout", (event) => {
-	const v = event.target.value.replace(/[^\d.]+/g, "");
-	const n = v || trafficRange.value;
-	event.target.value = trafficValue(n);
-	trafficRange.value = v;
-	event.preventDefault();
-});
-
-trafficRange.addEventListener("input", (event) => {
-	trafficInput.value = trafficValue(event.target.value);
-	event.preventDefault();
-});
-
 const domainRating = document.getElementById("domainRating"),
 	domainRatingRange = document.getElementById("domainRatingRange");
 
@@ -104,7 +78,6 @@ domainRating.addEventListener("focusin", (event) => {
 domainRating.addEventListener("focusout", (event) => {
 	const n = event.target.value || domainRatingRange.value;
 	event.target.value = n;
-	// trafficRange.value = v;
 	event.preventDefault();
 });
 
@@ -131,14 +104,12 @@ estimateForm.addEventListener("submit", (event) => {
 	event.preventDefault();
 
 	if (t < 2) {
-		const url =
-			"https://demo.hive.com.mt/gainchanger/api/link-cost-estimator.php";
 		const params = new URLSearchParams(
 			new FormData(estimateForm)
 		).toString();
 
 		var request = new XMLHttpRequest();
-		request.open("GET", `${url}?${params}`, true);
+		request.open("GET", `${api_url}?${params}`, true);
 		request.onload = function () {
 			if (this.status >= 200 && this.status < 400) {
 				t++;
