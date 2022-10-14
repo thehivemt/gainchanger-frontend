@@ -518,6 +518,14 @@
       "oAP" : "\/build\/index.html",
       "oF" : 3
     },
+    "\/source\/templates\/link-cost-estimator-isolated.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/link-cost-estimator-isolated.html",
+      "oF" : 2
+    },
     "\/source\/templates\/link-cost-estimator.kit" : {
       "cB" : 0,
       "ft" : 2048,

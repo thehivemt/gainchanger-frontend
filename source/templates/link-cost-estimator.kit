@@ -1,15 +1,16 @@
 <!-- $title = Link Cost Estimator-->
 <!-- $description = Link cost -->
 <!-- @import "partials/doc-start.kit" -->
+<!-- @import "partials/dashboard-start.kit" -->
 
 	<div class="d-flex h-100 ms-auto me-auto align-items-center" style="max-width: 500px;">
 		
-		<div class="border p-5 shadow-sm rounded">
+		<div class="border p-4 p-lg-5 shadow-sm rounded">
 
 			<h1 class="mb-4 h3 text-center">Link Cost Estimator</h1>
 			<p class="mb-4 text-center">We can provide you with an insight on the market value of buying or selling a link on a blog.</p>
 		
-			<form onSubmit="return EstimateLinkCost(event)" id="estimateForm" class="collapse show">
+			<form id="estimateForm" class="collapse show">
 
 			<select name="Country" id="Country" class="form-select form-select-lg" required>
 				<!-- @import "partials/select-country-options.kit" -->
@@ -31,7 +32,7 @@
 				</div>
 
 				<div class="d-grid mt-4">
-					<button type="submit" class="btn btn-lg btn-primary">Calculate Estimate Cost</button>
+					<button type="submit" class="btn btn-lg btn-primary">Calculate Cost</button>
 				</div>
 
 			</form>
@@ -40,8 +41,13 @@
 				<div class="py-3">
 					<h4 class="text-primary">Your estimated Link Cost is</h4>
 					<div class="h1 mt-4 mb-5" id="estimateValue">&nbsp;</div>
-					<h5 class="mb-3">Want more insights?</h5>
-					<button class="btn btn-lg btn-primary" data-open-panel="linkCostEstimatorPanel">Contact us</button>
+					<div class="d-grid d-md-block">
+						<a class="btn btn-lg btn-primary" href="link-marketplace.html">
+							<span class="me-2">Go to Link Marketplace</span>
+							<!-- @import "../../node_modules/bootstrap-icons/icons/arrow-right.svg" -->
+						</a>	
+					</div>
+					
 					<div class="mt-3">
 						<button id="tryAgain" class="btn btn-link btn-sm">Try again</a>
 					</div>
@@ -51,50 +57,88 @@
 		</div>
 	</div>
 
-	<!-- Modal START -->
-	<div class="panel panel-modal panel-modal-sm" id="linkCostEstimatorPanel">
-		<div class="panel-modal-inner p-5 shadow">
-			
-			<div class="position-absolute top-0 end-0 p-3">
-				<button class="btn btn-close" data-close-panel="linkCostEstimatorPanel"></button>
-			</div>
-			
-			<div class="text-center">	
-				<h4 class="text-primary m-0">Get your free estimate</h4>
-				<img class="img-fluid my-2" width="200" height="50" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAABkCAYAAACoy2Z3AAAACXBIWXMAAAsTAAALEwEAmpwYAAAETUlEQVR4nO3csUvWexjG4dNRokHD0rFGCYdAHKwgMHCoiCCHMJJEpEEIWmqzhoi2JrdchBLcXKJFSyFSCbFJi5xEISKitP6At7/gDPcDxwqua/4MP8SXm+/yHGg0Go1/ACD07+/+AAD+TgYEgBIDAkCJAQGgxIAAUGJAACgxIACUGBAASgwIACUGBIASAwJAiQEBoMSAAFBiQAAoMSAAlBgQAEoMCAAlBgSAEgMCQEnz7/6A//Lp06eo39jYiPre3t6o39nZifq1tbWoT12+fDnqX758GfV7e3tRf+PGjag/dOhQ1P/tdnd3o351dTXqT548GfVtbW1R/+zZs6jv6OiI+kuXLkX906dPo76lpSXqBwcHo/7Vq1dR/+HDh6i/fv161Le3t0d9lRcIACUGBIASAwJAiQEBoMSAAFBiQAAoMSAAlBgQAEoMCAAlBgSAEgMCQMm+3cJ6//591J86dSrqjx49GvWNRiPq01tP09PTUd/V1RX1X79+jfpHjx5F/ZEjR6J+e3s76h8+fBj1f5pv375FfXqrqrk5+2mmt7YGBgai/t27d1G/vr4e9env6/Xr11H/8+fPqE+///Hjx1F/4sSJqF9cXIz62dnZqK/yAgGgxIAAUGJAACgxIACUGBAASgwIACUGBIASAwJAiQEBoMSAAFBiQAAo2bdbWOPj41Gf3qoaHR2N+vPnz0f9ixcvov779+9R/+bNm6g/ePBg1Pf390d9d3d31L99+zbqZ2Zmon5iYiLqUxcuXIj6Hz9+RP2XL1+ifmRkJOrHxsai/vjx41E/NzcX9Xfv3o36//vv8/Hjx6hP/z87Ozuj/sGDB1F/7969qN8vXiAAlBgQAEoMCAAlBgSAEgMCQIkBAaDEgABQYkAAKDEgAJQYEABKDAgAJQca6dGpounp6agfHh6O+r6+vqjf3NyM+vv370f9wsJC1Ke3sM6cORP1S0tLUd/R0RH1Fy9ejPo7d+5E/fb2dtSn2tvbo/7z589Rf+7cuajv7e2N+q2trai/cuVK1D958iTqh4aGor65OTvLt7y8HPV7e3tRf/Xq1aifnJyM+p6enqhva2uL+vR2X5UXCAAlBgSAEgMCQIkBAaDEgABQYkAAKDEgAJQYEABKDAgAJQYEgBIDAkDJvt3CSs3MzET9yspK1Ke3gE6fPh31ExMTUd/U1BT1t2/fjvqpqamo393djfpbt25FfWtra9T/7ebn56P++fPnUX/27NmoP3z4cNSvrq5GferatWtRPzs7G/UtLS1RPzY2FvXp92xsbET9zZs3o/7YsWNRX+UFAkCJAQGgxIAAUGJAACgxIACUGBAASgwIACUGBIASAwJAiQEBoMSAAFDyx97CAuDP5gUCQIkBAaDEgABQYkAAKDEgAJQYEABKDAgAJQYEgBIDAkCJAQGgxIAAUGJAACgxIACUGBAASgwIACUGBIASAwJAiQEBoMSAAFDyC2No2tuWFajOAAAAAElFTkSuQmCC">
-				<p>Submit your details below if you’re interested in scheduling a call with one of our solution expert.</p>
-			</div>
-			<form class="mt-4">
-				<div class="form-floating mb-3">
-					<input required type="email" class="form-control" id="email" placeholder="Your Name">
-					<label for="email">Name</label>
-				</div>
-				<div class="form-floating mb-3">
-					<input required type="email" class="form-control" id="email" placeholder="name@example.com">
-					<label for="email">Email</label>
-				</div>
-				<div class="form-floating mb-3">
-					<input required type="email" class="form-control" id="email" placeholder="Mobile">
-					<label for="email">Mobile</label>
-				</div>
-				<div class="form-floating mb-3">
-					<input required type="email" class="form-control" id="email" placeholder="https://example.com">
-					<label for="email">Domain you are promoting</label>
-				</div>
-				<p class="small">
-					By submitting your details, you agree to our <a href="#" target="_blank">Terms &amp; Conditions</a> and our <a href="#" target="_blank">Privacy Policy</a>
-				</p>
-				
-				<div class="d-grid">
-					<button type="submit" class="btn btn-lg btn-primary">Submit</button>
-				</div>
-			</form>
+	<!-- @import "partials/dashboard-end.kit" -->
 
-		</div>
-		<div class="panel-overlay"></div>
-	</div>
-	<!-- Modal END -->
-	<script>const api_url='https://demo.hive.com.mt/gainchanger/api/link-cost-estimator.php'</script>
-    <script src="js/link-cost-estimator-min.js"></script>
+    <script src="js/app-min.js"></script>
+
+
+	<!-- LINK COST ESTIMATOR SCRIPT START -->
+    <script>
+    	const api_url ="https://demo.hive.com.mt/gainchanger/api/link-cost-estimator.php";
+		const estimateForm = document.getElementById("estimateForm"),
+			estimateResult = document.getElementById("estimateResult"),
+			estimateValue = document.getElementById("estimateValue"),
+			estimateFormCollapse = new app_min.Collapse("#estimateForm", {
+				toggle: false,
+			}),
+			estimateResultCollapse = new app_min.Collapse("#estimateResult", {
+				toggle: false,
+			});
+
+		document
+			.getElementById("domainRatingRange")
+			.addEventListener("input", (event) => {
+				document.getElementById("domainRating").value = event.target.value;
+				event.preventDefault();
+			});
+
+		document.getElementById("domainRating").addEventListener("input", (event) => {
+			const n = event.target.value <= 100 ? event.target.value : 100;
+			document.getElementById("domainRating").value = n;
+			document.getElementById("domainRatingRange").value = n;
+			event.preventDefault();
+		});
+
+		const domainRating = document.getElementById("domainRating"),
+			domainRatingRange = document.getElementById("domainRatingRange");
+
+		domainRating.addEventListener("focusin", (event) => {
+			event.target.value = "";
+			event.preventDefault();
+		});
+
+		domainRating.addEventListener("focusout", (event) => {
+			const n = event.target.value || domainRatingRange.value;
+			event.target.value = n;
+			event.preventDefault();
+		});
+
+		domainRating.addEventListener("input", (event) => {
+			const n = event.target.value <= 100 ? event.target.value : 100;
+			domainRating.value = n;
+			domainRatingRange.value = n;
+			event.preventDefault();
+		});
+
+		document.getElementById("tryAgain").addEventListener("click", (event) => {
+			estimateResultCollapse.hide();
+			estimateFormCollapse.show();
+		});
+
+		document.getElementById("traffic").addEventListener("input", (event) => {
+			const n = event.target.value.replace(/[^\d.]+/g, "");
+			event.target.value = new Intl.NumberFormat().format(n);
+		});
+
+		estimateForm.addEventListener("submit", (event) => {
+			event.preventDefault();
+
+			const params = new URLSearchParams(new FormData(estimateForm)).toString();
+
+			var request = new XMLHttpRequest();
+			request.open("GET", `${api_url}?${params}`, true);
+			request.onload = function () {
+				if (this.status >= 200 && this.status < 400) {
+					const data = JSON.parse(this.response);
+					estimateResultCollapse.show();
+					estimateFormCollapse.hide();
+					estimateValue.innerHTML = data.value;
+				}
+			};
+
+			request.send();
+		});
+	</script>
+	<!-- LINK COST ESTIMATOR SCRIPT END -->
   </body>
 </html>
