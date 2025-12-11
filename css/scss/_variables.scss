@@ -1,0 +1,35 @@
+$primary: #61ceaf;
+// $secondary:     $gray-600 !default;
+// $success:       $green !default;
+// $info:          $cyan !default;
+// $warning:       $yellow !default;
+// $danger:        $red !default;
+// $light:         $gray-100;
+$dark: #113835;
+$orange: #da6e38;
+
+$font-size-base: 0.875rem; //14px
+$font-size-sm: 0.75rem; //12px
+$font-size-lg: 1.125rem; //18px;
+
+$border-radius: 0.5rem;
+$border-radius-lg: $border-radius;
+
+$font-family-sans-serif: "Poppins", sans-serif;
+$font-family-base: $font-family-sans-serif;
+
+$font-weight-bold: 700;
+$font-weight-light: 200;
+$headings-font-weight: $font-weight-bold;
+
+$nav-tabs-padding-y: 0.75rem;
+$nav-tabs-padding-x: 1.5rem;
+
+$form-switch-width: 4em;
+$form-switch-padding-start: $form-switch-width + 1em;
+$form-switch-border-radius: $form-switch-width !default;
+$input-btn-font-size-lg: 1rem;
+
+
+$modal-sm: 450px;
+$modal-md: 600px;
